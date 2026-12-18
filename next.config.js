@@ -19,17 +19,6 @@ const nextConfig = {
         contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     },
 
-    // Webpack optimization for smaller bundle
-    webpack: (config, { isServer }) => {
-        config.optimization = {
-            ...config.optimization,
-            usedExports: true,
-            sideEffects: false,
-            minimize: true,
-        };
-        return config;
-    },
-
     // React strict mode
     reactStrictMode: true,
 

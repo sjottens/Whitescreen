@@ -1,14 +1,12 @@
-// eslint.config.mjs - ESLint flat config (ESLint 9)
-import { dirname } from 'path'
-import { fileURLToPath } from 'url'
-import { FlatCompat } from '@eslint/eslintrc'
+// eslint.config.mjs - ESLint flat config (ESLint 9, eslint-config-next 16)
+import { defineConfig, globalIgnores } from 'eslint/config'
+import nextVitals from 'eslint-config-next/core-web-vitals'
+import nextTs from 'eslint-config-next/typescript'
 
-const __dirname = dirname(fileURLToPath(import.meta.url))
-const compat = new FlatCompat({ baseDirectory: __dirname })
-
-const eslintConfig = [
-  { ignores: ['dist/**', 'build/**', '.next/**', 'node_modules/**', 'next-env.d.ts'] },
-  ...compat.extends('next/core-web-vitals', 'next/typescript'),
+export default defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  globalIgnores(['dist/**', 'build/**', '.next/**', 'node_modules/**', 'next-env.d.ts']),
   {
     rules: {
       'react/no-unescaped-entities': 'off',
@@ -20,6 +18,17 @@ const eslintConfig = [
     },
   },
   {
+    // React Compiler rules new in eslint-plugin-react-hooks 7. The site does
+    // not use the React Compiler; keep them visible as warnings for now.
+    files: ['**/*.{js,jsx,ts,tsx}'],
+    rules: {
+      'react-hooks/set-state-in-effect': 'warn',
+      'react-hooks/immutability': 'warn',
+      'react-hooks/refs': 'warn',
+      'react-hooks/purity': 'warn',
+    },
+  },
+  {
     // Node CommonJS helper scripts: require() and console output are intended
     files: ['scripts/**/*.cjs'],
     rules: {
@@ -27,6 +36,4 @@ const eslintConfig = [
       'no-console': 'off',
     },
   },
-]
-
-export default eslintConfig
+])

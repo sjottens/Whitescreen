@@ -51,11 +51,11 @@ export default function DeadPixelTest({ strings }: { strings: ClientStrings<'dea
   const [isAutoCycling, setIsAutoCycling] = useState(false);
   const [selectedRatio, setSelectedRatio] = useState<AspectRatio>('19.5:9');
   const screenRef = useRef<HTMLDivElement>(null);
-  const autoCycleRef = useRef<NodeJS.Timeout>();
+  const autoCycleRef = useRef<NodeJS.Timeout | undefined>(undefined);
   const fallbackCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const fallbackVideoRef = useRef<HTMLVideoElement | null>(null);
   const fallbackStreamRef = useRef<MediaStream | null>(null);
-  const fallbackRafRef = useRef<number>();
+  const fallbackRafRef = useRef<number | undefined>(undefined);
 
   const currentColor = TEST_COLORS[currentColorIndex];
   const effectiveFullscreen = isFullscreen || fallbackFullscreen;

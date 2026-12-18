@@ -48,8 +48,8 @@ export default function BrightnessTest({ strings }: BrightnessTestProps) {
   // read the photosensitivity warning and chosen to start.
   const [flickerAcknowledged, setFlickerAcknowledged] = useState(false);
   const screenRef = useRef<HTMLDivElement>(null);
-  const autoCycleRef = useRef<NodeJS.Timeout>();
-  const flickerRef = useRef<NodeJS.Timeout>();
+  const autoCycleRef = useRef<NodeJS.Timeout | undefined>(undefined);
+  const flickerRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   const currentLevel = GRAY_LEVELS[currentLevelIndex];
 
