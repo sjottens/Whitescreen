@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PrivacyPage() {
   return (
     <>
-      <section className="py-12 md:py-20 bg-gradient-to-br from-slate-50 to-cyan-50">
+      <section className="py-12 md:py-20 bg-linear-to-br from-slate-50 to-cyan-50">
         <div className="container max-w-4xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-slate-900">{translate('privacy_title')}</h1>
         </div>
@@ -182,7 +182,7 @@ export default async function PrivacyPage() {
             <strong>{translate('privacy_contact_email_label' as any)}:</strong> <a href={'/contact'} className="text-cyan-700 underline">{translate('privacy_contact_email' as any)}</a>
           </p>
 
-          <hr className="my-8" />
+          <hr className="my-8!" />
 
           <p className="text-sm text-slate-600 italic">
             {translate('privacy_disclaimer')}

@@ -238,7 +238,7 @@ export default function MicTest() {
         role="img"
       />
 
-      <div className="mt-4 flex min-h-[3.5rem] flex-wrap items-center gap-3">
+      <div className="mt-4 flex min-h-14 flex-wrap items-center gap-3">
         {canRecord ? (
           <>
             <button

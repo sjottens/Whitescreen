@@ -50,7 +50,7 @@ export default async function AboutPage() {
         suppressHydrationWarning
       />
 
-      <section className="py-12 md:py-20 bg-gradient-to-br from-slate-50 to-cyan-50">
+      <section className="py-12 md:py-20 bg-linear-to-br from-slate-50 to-cyan-50">
         <div className="container max-w-4xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-slate-900">{translate('about_title')}</h1>
           <p className="text-xl text-slate-700">
@@ -64,7 +64,7 @@ export default async function AboutPage() {
         <div className="container max-w-4xl">
           <div id="author" className="not-prose mb-12 flex scroll-mt-28 flex-col gap-6 rounded-2xl border border-slate-700 bg-slate-900/60 p-6 md:flex-row md:p-8">
             <div
-              className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-2xl bg-[#00DC82]/15 text-2xl font-bold text-[#00DC82]"
+              className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#00DC82]/15 text-2xl font-bold text-[#00DC82]"
               aria-hidden="true"
             >
               {AUTHOR.initials}
@@ -74,7 +74,7 @@ export default async function AboutPage() {
               <p className="mb-5 text-sm font-medium uppercase tracking-wide text-[#00DC82]">
                 {AUTHOR.name} &middot; {AUTHOR.jobTitle}
               </p>
-              <div className="space-y-4 text-lg leading-relaxed text-slate-300">
+              <div className="stack-y-4 text-lg leading-relaxed text-slate-300">
                 <p>
                   I&apos;m {AUTHOR.name}, and I build and run TestaScreen. I&apos;ve worked as a front-end developer for
                   24 years. That work is about screens more than most people realize: making layouts land on exactly

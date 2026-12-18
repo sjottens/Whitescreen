@@ -104,7 +104,7 @@ export default function ContactForm({ labels }: ContactFormProps) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="your@email.com"
-          className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent text-slate-900 placeholder-slate-700 bg-white"
+          className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-cyan-500 focus:border-transparent text-slate-900 placeholder-slate-700 bg-white"
           disabled={status === 'sending'}
           required
         />
@@ -120,14 +120,14 @@ export default function ContactForm({ labels }: ContactFormProps) {
           onChange={(e) => setMessage(e.target.value)}
           placeholder="How can we help?"
           rows={6}
-          className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent text-slate-900 placeholder-slate-700 bg-white"
+          className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-cyan-500 focus:border-transparent text-slate-900 placeholder-slate-700 bg-white"
           disabled={status === 'sending'}
           required
         />
       </div>
 
       {/* Honeypot: hidden from people and screen readers, filled in by bots. */}
-      <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+      <div aria-hidden="true" className="absolute left-[-10000px] h-px w-px overflow-hidden">
         <label htmlFor="website">Website</label>
         <input
           type="text"

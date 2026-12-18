@@ -30,7 +30,7 @@ export default async function ContactPage() {
 
   return (
     <>
-      <section className="py-12 md:py-20 bg-gradient-to-br from-slate-50 to-cyan-50">
+      <section className="py-12 md:py-20 bg-linear-to-br from-slate-50 to-cyan-50">
         <div className="container">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-slate-900">{translate('contact_title')}</h1>
           <p className="text-xl text-slate-700">

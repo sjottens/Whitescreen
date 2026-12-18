@@ -1,22 +1,305 @@
 ﻿/* app/globals.css - Modern Design System with Nuxt-inspired Theme */
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-:root {
-  /* Modern Glass Effect */
-  --surface-glass: rgba(6, 18, 30, 0.92);
-  --surface-glass-border: rgba(0, 220, 130, 0.25);
-  
-  /* Neon Green Accent */
-  --accent-green: #00DC82;
-  --accent-green-light: #1CED8F;
-  --accent-green-dark: #00B966;
-  
-  /* Enhanced shadows */
-  --shadow-glow: 0 0 40px rgba(0, 220, 130, 0.15);
-  --shadow-glow-lg: 0 0 80px rgba(0, 220, 130, 0.2);
+@config '../tailwind.config.ts';
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Tailwind v4 gives buttons the default cursor; keep the v3 pointer. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/*
+  Tailwind v3 space-y behaviour: margin-top on every child after the first,
+  with v3's selector and specificity. v4's space-y-* puts margin-bottom on
+  all children but the last instead, which shifted spacing wherever children
+  carry their own margins (base li mb-2, mb-0 overrides). Use stack-y-* in
+  place of space-y-* to keep the v3 layout.
+*/
+@utility stack-y-* {
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: --spacing(--value(integer));
+    margin-bottom: 0;
+  }
+}
+
+@utility container {
+  /* Containers */
+  @apply mx-auto px-4 md:px-6 max-w-7xl;
+}
+
+@utility container-sm {
+  @apply mx-auto px-4 md:px-6 max-w-3xl;
+}
+
+@utility btn {
+  /* Buttons */
+  @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-all duration-150 whitespace-nowrap cursor-pointer;
+
+  /* Buttons - Modern with Neon Green */
+  @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-all duration-200 whitespace-nowrap cursor-pointer;
+}
+
+@utility btn-primary {
+  @apply bg-linear-to-r from-[#00DC82] to-emerald-500 text-slate-900 font-semibold 
+           hover:from-[#1CED8F] hover:to-emerald-400 
+           active:from-[#00B966] active:to-emerald-600
+           shadow-lg hover:shadow-xl hover:shadow-emerald-500/30 
+           transition-all duration-200 hover:scale-105;
+}
+
+@utility btn-secondary {
+  @apply bg-slate-800 text-slate-100 hover:bg-slate-700 active:bg-slate-600
+           border border-slate-700 hover:border-[#00DC82]/50 transition-all duration-200;
+}
+
+@utility btn-outline {
+  @apply border-2 border-[#00DC82] text-[#00DC82] font-semibold
+           hover:bg-[#00DC82] hover:text-slate-900 
+           active:bg-emerald-600 active:border-emerald-600
+           transition-all duration-200 hover:shadow-lg hover:shadow-emerald-500/30;
+}
+
+@utility btn-ghost {
+  @apply text-slate-200 hover:bg-slate-800 hover:text-[#00DC82] 
+           active:bg-slate-700 transition-all duration-200;
+}
+
+@utility btn-sm {
+  @apply px-3 py-1 text-sm;
+}
+
+@utility btn-lg {
+  @apply px-6 py-3 text-lg;
+}
+
+@utility btn-icon {
+  @apply p-2 rounded-lg;
+}
+
+@utility card {
+  /* Cards - Modern with Glow */
+  @apply rounded-xl border border-slate-700 bg-slate-900/80 p-4 md:p-6 
+           shadow-lg transition-all duration-300
+           hover:border-[#00DC82]/50 hover:shadow-xl hover:shadow-emerald-500/20
+           hover:bg-slate-900;
+}
+
+@utility card-elevated {
+  @apply rounded-lg border border-slate-700 bg-slate-900/80 shadow-md 
+           p-4 md:p-6 transition-all duration-300 
+           hover:shadow-xl hover:shadow-emerald-500/20
+           hover:border-[#00DC82]/50;
+}
+
+@utility badge {
+  /* Badges */
+  @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold;
+}
+
+@utility badge-primary {
+  @apply bg-[#00DC82]/20 text-[#00DC82] border border-[#00DC82]/50;
+}
+
+@utility badge-success {
+  @apply bg-emerald-100 text-emerald-800;
+}
+
+@utility grid-auto {
+  /* Grid */
+  @apply grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+}
+
+@utility grid-2 {
+  @apply grid gap-6 grid-cols-1 md:grid-cols-2;
+}
+
+@utility grid-3 {
+  @apply grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3;
+}
+
+@utility divider {
+  /* Dividers */
+  @apply border-t border-slate-200;
+}
+
+@utility section {
+  /* Sections */
+  @apply py-12 md:py-16 lg:py-20;
+}
+
+@utility section-alt {
+  @apply py-12 md:py-16 lg:py-20 bg-slate-900;
+}
+
+@utility line-clamp-1 {
+  /* Utility classes for performance */
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@utility line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@utility line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@utility focus-ring {
+  /* Focus styles for accessibility */
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500;
+}
+
+@utility sr-only {
+  /* Accessibility utilities */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@utility skip-to-main {
+  /* Skip to main content link */
+  @apply fixed left-1/2 top-3 z-60 -translate-x-1/2 -translate-y-24 rounded-full border border-cyan-200 bg-cyan-600 px-5 py-2 text-sm font-semibold text-white shadow-xl transition-all duration-200 focus:translate-y-0 focus:outline-2 focus:outline-cyan-500 focus:outline-offset-2;
+}
+
+@utility tool-content {
+  /* Explainer text on the hardware test pages (components/hardware/tool-page.tsx) */
+  & h2 {
+    @apply mt-10 mb-3 text-2xl md:text-3xl;
+  }
+
+  & h3 {
+    @apply mt-6 mb-2 text-lg md:text-xl break-normal;
+  }
+
+  & p {
+    @apply mb-4 text-slate-300;
+  }
+
+  & ul {
+    @apply mb-4 list-outside pl-5 text-slate-300;
+  }
+
+  & strong {
+    @apply text-slate-100;
+  }
+}
+
+@utility nav-link-premium {
+  @apply relative font-medium text-slate-100 hover:text-cyan-300 transition-colors;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #06b6d4, #22d3ee);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
+  }
+
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+@utility text-gradient {
+  /* Text utilities */
+  @apply bg-linear-to-r from-cyan-300 to-blue-300 bg-clip-text text-transparent;
+}
+
+@utility animate-in {
+  /* Animation utilities */
+  animation: slideUp 0.4s ease-out;
+}
+
+@utility will-change-transform {
+  /* Performance utilities */
+  will-change: transform;
+}
+
+@utility will-change-opacity {
+  will-change: opacity;
+
+  /* Responsive utilities */
+
+  /* Print utilities */
+}
+
+@utility sm-hidden {
+  @media (max-width: 640px) {
+    display: none;
+  }
+}
+
+@utility sm-visible {
+  @media (min-width: 641px) {
+    display: none;
+  }
+}
+
+@utility no-print {
+  @media print {
+    display: none;
+  }
+}
+
+@layer utilities {
+  :root {
+    /* Modern Glass Effect */
+    --surface-glass: rgba(6, 18, 30, 0.92);
+    --surface-glass-border: rgba(0, 220, 130, 0.25);
+
+    /* Neon Green Accent */
+    --accent-green: #00dc82;
+    --accent-green-light: #1ced8f;
+    --accent-green-dark: #00b966;
+
+    /* Enhanced shadows */
+    --shadow-glow: 0 0 40px rgba(0, 220, 130, 0.15);
+    --shadow-glow-lg: 0 0 80px rgba(0, 220, 130, 0.2);
+  }
 }
 
 @layer base {
@@ -135,26 +418,26 @@
 
   /* Enhanced Typography */
   h1 {
-    @apply text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight;
+    @apply text-5xl/tight md:text-6xl lg:text-7xl font-bold tracking-tight;
     font-family: var(--font-space-grotesk), 'Segoe UI', sans-serif;
     letter-spacing: -0.02em;
     animation: fadeInDown 0.8s ease-out;
   }
 
   h2 {
-    @apply text-4xl md:text-5xl font-bold leading-tight tracking-tight;
+    @apply text-4xl/tight md:text-5xl font-bold tracking-tight;
     font-family: var(--font-space-grotesk), 'Segoe UI', sans-serif;
     letter-spacing: -0.01em;
   }
 
   h3 {
-    @apply text-2xl md:text-3xl font-bold leading-tight;
+    @apply text-2xl/tight md:text-3xl font-bold;
     font-family: var(--font-space-grotesk), 'Segoe UI', sans-serif;
     word-break: break-all;
   }
 
   h4 {
-    @apply text-xl md:text-2xl font-semibold leading-snug;
+    @apply text-xl/snug md:text-2xl font-semibold;
     font-family: var(--font-space-grotesk), 'Segoe UI', sans-serif;
   }
 
@@ -167,7 +450,7 @@
   }
 
   p {
-    @apply text-base leading-relaxed text-slate-200;
+    @apply text-base/relaxed text-slate-200;
   }
 
   a {
@@ -220,248 +503,6 @@
 
   td {
     @apply px-4 py-2 border border-slate-700;
-  }
-}
-
-@layer components {
-  /* Containers */
-  .container {
-    @apply mx-auto px-4 md:px-6 max-w-7xl;
-  }
-
-  .container-sm {
-    @apply mx-auto px-4 md:px-6 max-w-3xl;
-  }
-
-  /* Buttons */
-  .btn {
-    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-all duration-150 whitespace-nowrap cursor-pointer;
-  }
-
-  /* Buttons - Modern with Neon Green */
-  .btn {
-    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-all duration-200 whitespace-nowrap cursor-pointer;
-  }
-
-  .btn-primary {
-    @apply bg-gradient-to-r from-[#00DC82] to-emerald-500 text-slate-900 font-semibold 
-           hover:from-[#1CED8F] hover:to-emerald-400 
-           active:from-[#00B966] active:to-emerald-600
-           shadow-lg hover:shadow-xl hover:shadow-emerald-500/30 
-           transition-all duration-200 hover:scale-105;
-  }
-
-  .btn-secondary {
-    @apply bg-slate-800 text-slate-100 hover:bg-slate-700 active:bg-slate-600
-           border border-slate-700 hover:border-[#00DC82]/50 transition-all duration-200;
-  }
-
-  .btn-outline {
-    @apply border-2 border-[#00DC82] text-[#00DC82] font-semibold
-           hover:bg-[#00DC82] hover:text-slate-900 
-           active:bg-emerald-600 active:border-emerald-600
-           transition-all duration-200 hover:shadow-lg hover:shadow-emerald-500/30;
-  }
-
-  .btn-ghost {
-    @apply text-slate-200 hover:bg-slate-800 hover:text-[#00DC82] 
-           active:bg-slate-700 transition-all duration-200;
-  }
-
-  .btn-sm {
-    @apply px-3 py-1 text-sm;
-  }
-
-  .btn-lg {
-    @apply px-6 py-3 text-lg;
-  }
-
-  .btn-icon {
-    @apply p-2 rounded-lg;
-  }
-
-  /* Cards - Modern with Glow */
-  .card {
-    @apply rounded-xl border border-slate-700 bg-slate-900/80 backdrop-blur-xl p-4 md:p-6 
-           shadow-lg transition-all duration-300
-           hover:border-[#00DC82]/50 hover:shadow-xl hover:shadow-emerald-500/20
-           hover:bg-slate-900;
-  }
-
-  .card-elevated {
-    @apply rounded-lg border border-slate-700 bg-slate-900/80 backdrop-blur-sm shadow-md 
-           p-4 md:p-6 transition-all duration-300 
-           hover:shadow-xl hover:shadow-emerald-500/20
-           hover:border-[#00DC82]/50;
-  }
-
-  /* Badges */
-  .badge {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold;
-  }
-
-  .badge-primary {
-    @apply bg-[#00DC82]/20 text-[#00DC82] border border-[#00DC82]/50;
-  }
-
-  .badge-success {
-    @apply bg-emerald-100 text-emerald-800;
-  }
-
-  /* Grid */
-  .grid-auto {
-    @apply grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
-  }
-
-  .grid-2 {
-    @apply grid gap-6 grid-cols-1 md:grid-cols-2;
-  }
-
-  .grid-3 {
-    @apply grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3;
-  }
-
-  /* Dividers */
-  .divider {
-    @apply border-t border-slate-200;
-  }
-
-  /* Sections */
-  .section {
-    @apply py-12 md:py-16 lg:py-20;
-  }
-
-  .section-alt {
-    @apply py-12 md:py-16 lg:py-20 bg-slate-900;
-  }
-
-  /* Utility classes for performance */
-  .line-clamp-1 {
-    display: -webkit-box;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  /* Focus styles for accessibility */
-  .focus-ring {
-    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500;
-  }
-
-  /* Accessibility utilities */
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
-  }
-
-  /* Skip to main content link */
-  .skip-to-main {
-    @apply fixed left-1/2 top-3 z-[60] -translate-x-1/2 -translate-y-24 rounded-full border border-cyan-200 bg-cyan-600 px-5 py-2 text-sm font-semibold text-white shadow-xl transition-all duration-200 focus:translate-y-0 focus:outline-2 focus:outline-cyan-500 focus:outline-offset-2;
-  }
-
-  /* Explainer text on the hardware test pages (components/hardware/tool-page.tsx) */
-  .tool-content h2 {
-    @apply mt-10 mb-3 text-2xl md:text-3xl;
-  }
-
-  .tool-content h3 {
-    @apply mt-6 mb-2 text-lg md:text-xl break-normal;
-  }
-
-  .tool-content p {
-    @apply mb-4 text-slate-300;
-  }
-
-  .tool-content ul {
-    @apply mb-4 list-outside pl-5 text-slate-300;
-  }
-
-  .tool-content strong {
-    @apply text-slate-100;
-  }
-
-  .nav-link-premium {
-    @apply relative font-medium text-slate-100 hover:text-cyan-300 transition-colors;
-  }
-
-  .nav-link-premium::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, #06b6d4, #22d3ee);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 180ms ease;
-  }
-
-  .nav-link-premium:hover::after,
-  .nav-link-premium:focus-visible::after {
-    transform: scaleX(1);
-  }
-}
-
-@layer utilities {
-  /* Text utilities */
-  .text-gradient {
-    @apply bg-gradient-to-r from-cyan-300 to-blue-300 bg-clip-text text-transparent;
-  }
-
-  /* Animation utilities */
-  .animate-in {
-    animation: slideUp 0.4s ease-out;
-  }
-
-  /* Performance utilities */
-  .will-change-transform {
-    will-change: transform;
-  }
-
-  .will-change-opacity {
-    will-change: opacity;
-  }
-
-  /* Responsive utilities */
-  @media (max-width: 640px) {
-    .sm-hidden {
-      display: none;
-    }
-  }
-
-  @media (min-width: 641px) {
-    .sm-visible {
-      display: none;
-    }
-  }
-
-  /* Print utilities */
-  @media print {
-    .no-print {
-      display: none;
-    }
   }
 }
 

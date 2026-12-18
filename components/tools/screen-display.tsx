@@ -194,7 +194,7 @@ export default function ScreenDisplay({ color, colorId, title, strings, swatches
       </div>
 
       {/* Controls */}
-      <div className="space-y-6">
+      <div className="stack-y-6">
         {swatches && (
           <div role="group" aria-label={translate('screen_display_pick_color')}>
             <p className="mb-3 text-sm font-medium text-slate-300">{translate('screen_display_pick_color')}</p>
@@ -292,7 +292,7 @@ export default function ScreenDisplay({ color, colorId, title, strings, swatches
                 onChange={(e) => {
                   setCustomWidth(e.target.value);
                 }}
-                className="w-full px-3 py-2 bg-white text-black border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                className="w-full px-3 py-2 bg-white text-black border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-cyan-500"
               />
             </div>
             <div>
@@ -306,7 +306,7 @@ export default function ScreenDisplay({ color, colorId, title, strings, swatches
                 onChange={(e) => {
                   setCustomHeight(e.target.value);
                 }}
-                className="w-full px-3 py-2 bg-white text-black border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                className="w-full px-3 py-2 bg-white text-black border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-cyan-500"
               />
             </div>
           </div>

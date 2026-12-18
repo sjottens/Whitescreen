@@ -138,7 +138,7 @@ export default function UsedLaptopCheck() {
         </div>
       )}
 
-      <ol className="list-none space-y-3 pl-0">
+      <ol className="list-none stack-y-3 pl-0">
         {STEPS.map((step, index) => (
           <li key={step.id} className="mb-0 rounded-lg border border-slate-700 bg-slate-950/40 p-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -242,7 +242,7 @@ export default function UsedLaptopCheck() {
       {system && (
         <div className="mt-4 rounded-lg border border-slate-700 bg-slate-950/40 p-4 text-sm text-slate-300">
           <h2 className="mb-2 text-base font-semibold text-slate-100 md:text-base">What this browser can see</h2>
-          <ul className="list-none space-y-1 pl-0">
+          <ul className="list-none stack-y-1 pl-0">
             <li className="mb-0">Screen resolution: {system.resolution}</li>
             {system.cores && <li className="mb-0">Processor threads: {system.cores}</li>}
             {system.memory && <li className="mb-0">Memory: {system.memory >= 8 ? '8 GB or more' : `about ${system.memory} GB`}</li>}

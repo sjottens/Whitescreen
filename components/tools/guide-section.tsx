@@ -74,7 +74,7 @@ export default function GuideSection({ toolId, children, extraToc = [] }: GuideS
       </div>
 
       <div className="container mx-auto px-4 py-12">
-        <div className="bg-gradient-to-b from-slate-50 to-white rounded-xl p-8 border border-slate-200">
+        <div className="bg-linear-to-b from-slate-50 to-white rounded-xl p-8 border border-slate-200">
           <h2 className="text-3xl font-bold text-slate-900 mb-6">{translate('guide_how_to_use_title' as any)}</h2>
 
           {/* What is section */}
@@ -88,12 +88,12 @@ export default function GuideSection({ toolId, children, extraToc = [] }: GuideS
           {/* Main sections */}
           <div className="grid md:grid-cols-2 gap-8 mb-8">
             {guide.sections.map((section) => (
-              <div key={section.title} className="space-y-4">
+              <div key={section.title} className="stack-y-4">
                 <h3 id={slugify(section.title)} className="scroll-mt-24 text-xl font-semibold text-slate-800">
                   {section.title}
                 </h3>
                 {section.items ? (
-                  <ul className="text-slate-700 space-y-2">
+                  <ul className="text-slate-700 stack-y-2">
                     {section.items.map((item) => (
                       <li key={item}>
                         <strong>{item.split(':')[0]}:</strong>
@@ -113,7 +113,7 @@ export default function GuideSection({ toolId, children, extraToc = [] }: GuideS
             <h3 id="testing-tips" className="scroll-mt-24 text-xl font-semibold text-slate-800 mb-4">
               {translate('guide_testing_tips_title' as any)}
             </h3>
-            <ul className="text-slate-700 space-y-3 grid md:grid-cols-2 gap-4">
+            <ul className="text-slate-700 stack-y-3 grid md:grid-cols-2 gap-4">
               {guide.tips.map((tip) => (
                 <li key={tip} className="flex items-start">
                   <span className="text-cyan-600 mr-3 font-bold">•</span>
@@ -166,12 +166,12 @@ export default function GuideSection({ toolId, children, extraToc = [] }: GuideS
           <h2 id="faq" className="scroll-mt-24 mb-4 text-2xl md:text-3xl">
             Frequently Asked Questions
           </h2>
-          <div className="space-y-3">
+          <div className="stack-y-3">
             {faqs.map((faq) => (
               <details key={faq.question} className="group rounded-xl border border-slate-700 bg-slate-900/60">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl p-4 font-semibold text-slate-100 focus-ring [&::-webkit-details-marker]:hidden">
                   {faq.question}
-                  <svg viewBox="0 0 20 20" className="h-5 w-5 flex-shrink-0 text-slate-400 group-open:rotate-180" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-slate-400 group-open:rotate-180" aria-hidden="true">
                     <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                   </svg>
                 </summary>

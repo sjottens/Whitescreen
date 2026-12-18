@@ -24,11 +24,11 @@ export default function ToolCards({ exclude, headingLevel = 'h3' }: ToolCardsPro
             href={tool.path}
             className="group flex h-full gap-4 rounded-xl border border-slate-700 bg-slate-900/60 p-5 text-slate-100 transition-colors hover:border-[#00DC82]/60 hover:text-slate-100 focus-ring"
           >
-            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-[#00DC82]/10 text-[#00DC82]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#00DC82]/10 text-[#00DC82]">
               <ToolIcon id={tool.id} />
             </span>
             <span>
-              <Heading className="mb-1 break-normal text-lg font-semibold leading-snug md:text-lg group-hover:text-[#00DC82]">
+              <Heading className="mb-1 break-normal text-lg/snug font-semibold md:text-lg group-hover:text-[#00DC82]">
                 {tool.name}
               </Heading>
               <span className="block text-sm leading-relaxed text-slate-300">{tool.blurb}</span>

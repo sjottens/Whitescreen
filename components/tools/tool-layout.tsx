@@ -38,7 +38,7 @@ export default function ToolLayout({ path, title, intro, children }: ToolLayoutP
           className="group flex items-center justify-between gap-4 rounded-xl border border-cyan-200 bg-cyan-50 px-6 py-5 transition-colors hover:border-cyan-300 hover:bg-cyan-100/60"
         >
           <div className="flex items-center gap-3">
-            <Wrench className="h-5 w-5 flex-shrink-0 text-cyan-600" />
+            <Wrench className="h-5 w-5 shrink-0 text-cyan-600" />
             <p className="text-sm text-slate-700 md:text-base">{translate('dead_pixel_fixer')}</p>
           </div>
           <span className="flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-cyan-600">

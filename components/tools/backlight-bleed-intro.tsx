@@ -8,7 +8,7 @@ export default function BacklightBleedIntro() {
   const buyingGuideHref = '/monitor-buying-guide';
 
   return (
-    <section className="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 py-12 md:py-16">
+    <section className="bg-linear-to-b from-slate-950 via-slate-900 to-slate-950 py-12 md:py-16">
       <div className="container">
 
         {/* Bleed vs Glow */}
@@ -19,7 +19,7 @@ export default function BacklightBleedIntro() {
           </h2>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-6 backdrop-blur hover:border-emerald-500/50 transition-colors">
+            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-6 hover:border-emerald-500/50 transition-colors">
               <div className="flex items-center gap-3 mb-4">
                 <Eye className="w-6 h-6 text-red-400" />
                 <h3 className="text-xl font-bold text-white">Backlight Bleed</h3>
@@ -28,14 +28,14 @@ export default function BacklightBleedIntro() {
                 Light escaping around the panel edges where the backlight should be fully blocked. Shows up as
                 sharp, localized bright patches or streaks - a hardware characteristic that varies unit to unit.
               </p>
-              <ul className="space-y-2 text-slate-400">
+              <ul className="stack-y-2 text-slate-400">
                 <li>• Stays fixed in place and shape as you move</li>
                 <li>• Happens on any LCD panel type (IPS, VA, TN)</li>
                 <li>• Some is normal; a lot, visible in real content, is a stronger case for return</li>
               </ul>
             </div>
 
-            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-6 backdrop-blur hover:border-emerald-500/50 transition-colors">
+            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-6 hover:border-emerald-500/50 transition-colors">
               <div className="flex items-center gap-3 mb-4">
                 <MoveHorizontal className="w-6 h-6 text-blue-400" />
                 <h3 className="text-xl font-bold text-white">IPS Glow</h3>
@@ -44,7 +44,7 @@ export default function BacklightBleedIntro() {
                 A soft haze near the corners caused by the IPS layer itself, most visible at an angle. It&apos;s a
                 normal characteristic of IPS panels, not a defect - every IPS monitor has some degree of it.
               </p>
-              <ul className="space-y-2 text-slate-400">
+              <ul className="stack-y-2 text-slate-400">
                 <li>• Shifts in shape or intensity as your viewing angle changes</li>
                 <li>• Specific to IPS (and IPS-type) panels</li>
                 <li>• Not a warranty issue - it&apos;s how the panel technology works</li>
@@ -54,7 +54,7 @@ export default function BacklightBleedIntro() {
         </div>
 
         {/* Quick differentiation test */}
-        <div className="mb-12 bg-slate-900/50 border border-cyan-500/30 rounded-lg p-6 backdrop-blur">
+        <div className="mb-12 bg-slate-900/50 border border-cyan-500/30 rounded-lg p-6">
           <h2 id="the-10-second-test" className="scroll-mt-24 text-2xl font-bold text-white mb-3">The 10-Second Test</h2>
           <p className="text-slate-300">
             Start the test below in a dim room, then sit directly in front of your screen and slowly move your head

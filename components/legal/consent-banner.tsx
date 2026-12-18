@@ -71,13 +71,13 @@ export default function ConsentBanner({ strings }: { strings: ConsentStrings }) 
   return (
     <>
       {/* Banner Backdrop */}
-      <div className="fixed inset-0 bg-black/50 z-40 backdrop-blur-sm" />
+      <div className="fixed inset-0 bg-black/50 z-40" />
 
       {/* Consent Banner Modal */}
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
         <div className="w-full max-w-2xl max-h-full overflow-y-auto my-auto bg-white rounded-lg shadow-2xl border border-slate-200">
           {/* Header */}
-          <div className="p-6 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-blue-50">
+          <div className="p-6 border-b border-slate-200 bg-linear-to-r from-slate-50 to-blue-50">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
               {translate('consent_title' as any) || '🍪 Cookie & Consent Settings'}
             </h2>
@@ -92,12 +92,12 @@ export default function ConsentBanner({ strings }: { strings: ConsentStrings }) 
             {!showDetails ? (
               <>
                 {/* Simple View */}
-                <div className="space-y-4">
+                <div className="stack-y-4">
                   <p className="text-sm text-slate-700">
                     {translate('consent_simple_desc' as any) || 
                       'We only load marketing and analytics cookies after you consent. Essential cookies are always used.'}
                   </p>
-                  <ul className="space-y-3 text-sm">
+                  <ul className="stack-y-3 text-sm">
                     <li className="flex items-start gap-3">
                       <span className="text-green-600 font-bold mt-0.5">✓</span>
                       <div>
@@ -140,7 +140,7 @@ export default function ConsentBanner({ strings }: { strings: ConsentStrings }) 
             ) : (
               <>
                 {/* Detailed View */}
-                <div className="space-y-4 max-h-96 overflow-y-auto">
+                <div className="stack-y-4 max-h-96 overflow-y-auto">
                   {/* Necessary */}
                   <div className="p-4 bg-slate-50 rounded-lg border border-slate-200">
                     <div className="flex items-center justify-between mb-2">

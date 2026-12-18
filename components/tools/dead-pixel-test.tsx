@@ -310,7 +310,7 @@ export default function DeadPixelTest({ strings }: { strings: ClientStrings<'dea
         }}
         className={`
           ${effectiveFullscreen
-            ? 'fixed inset-0 w-screen h-screen z-[9999] border-0 rounded-none m-0 p-0'
+            ? 'fixed inset-0 w-screen h-screen z-9999 border-0 rounded-none m-0 p-0'
             : 'w-full rounded-lg shadow-inner border-4 border-slate-200 cursor-pointer hover:shadow-lg transition-shadow mb-6'}
           flex flex-col items-center justify-center
         `}
@@ -344,8 +344,8 @@ export default function DeadPixelTest({ strings }: { strings: ClientStrings<'dea
         {/* Fullscreen color info */}
         {effectiveFullscreen && (
           <div className="absolute top-8 left-8 right-8 text-center pointer-events-none">
-            <p className="text-4xl font-bold text-white drop-shadow-lg">{currentColor.name}</p>
-            <p className="text-2xl text-white drop-shadow-lg mt-2">{currentColor.hex}</p>
+            <p className="text-4xl font-bold text-white">{currentColor.name}</p>
+            <p className="text-2xl text-white mt-2">{currentColor.hex}</p>
           </div>
         )}
 
@@ -403,7 +403,7 @@ export default function DeadPixelTest({ strings }: { strings: ClientStrings<'dea
                 {translate('dead_pixel_exit_button')} (ESC)
               </Button>
             </div>
-            <p className="text-center text-white drop-shadow-lg text-sm">
+            <p className="text-center text-white text-sm">
               {translate('dead_pixel_keyboard_hint')}
             </p>
           </div>
@@ -451,7 +451,7 @@ export default function DeadPixelTest({ strings }: { strings: ClientStrings<'dea
           )}
 
           {/* Controls */}
-          <div className="space-y-6">
+          <div className="stack-y-6">
             {/* Start button */}
             <div className="flex gap-3 flex-wrap">
               <Button onClick={toggleFullscreen} variant="primary" size="lg">
@@ -466,7 +466,7 @@ export default function DeadPixelTest({ strings }: { strings: ClientStrings<'dea
               <div className="flex items-center gap-6">
                 <div
                   style={{ backgroundColor: currentColor.hex }}
-                  className="w-24 h-24 rounded-lg border-2 border-slate-200 shadow-sm flex-shrink-0"
+                  className="w-24 h-24 rounded-lg border-2 border-slate-200 shadow-sm shrink-0"
                 />
                 <div>
                   <p className="text-3xl font-bold text-slate-900">{currentColor.name}</p>

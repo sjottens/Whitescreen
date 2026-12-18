@@ -26,7 +26,7 @@ export default async function PixelDensityCalculatorPage() {
   return (
     <>
       {/* Header */}
-      <section className="py-12 md:py-20 bg-gradient-to-br from-slate-50 to-emerald-50">
+      <section className="py-12 md:py-20 bg-linear-to-br from-slate-50 to-emerald-50">
         <div className="container max-w-4xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-slate-900">
             {translate('pixel_density_calculator')}

@@ -42,19 +42,19 @@ export default async function HomePage() {
           Contentful Paint (the h1/p in this section) on mobile in
           production. The gradient background + CSS-only glowing orbs
           below give the same visual mood for zero JS/WebGL cost. */}
-      <section className="relative overflow-hidden py-20 md:py-32 bg-gradient-to-b from-slate-950 via-slate-950 to-slate-950">
+      <section className="relative overflow-hidden py-20 md:py-32 bg-linear-to-b from-slate-950 via-slate-950 to-slate-950">
         {/* Gradient overlay for depth */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-950/30 to-slate-950 pointer-events-none -z-20" />
+        <div className="absolute inset-0 bg-linear-to-b from-transparent via-slate-950/30 to-slate-950 pointer-events-none -z-20" />
         
         <div className="container relative z-10">
           <div className="max-w-4xl mx-auto text-center">
             {/* Main Heading */}
-            <h1 className="hero-title text-[2rem] md:text-7xl lg:text-8xl font-bold mb-8 leading-tight">
+            <h1 className="hero-title text-[2rem]/tight md:text-7xl lg:text-8xl font-bold mb-8">
               <span className="block text-white">{translate('hero_title')}</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="hero-subtitle text-lg md:text-2xl text-slate-300 mb-12 leading-relaxed max-w-3xl mx-auto">
+            <p className="hero-subtitle text-lg/relaxed md:text-2xl text-slate-300 mb-12 max-w-3xl mx-auto">
               {translate('hero_subtitle')}
             </p>
 
@@ -98,8 +98,8 @@ export default async function HomePage() {
         </div>
 
         {/* Animated gradient orbs */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-emerald-500/20 rounded-full mix-blend-screen filter blur-3xl animate-float opacity-20 pointer-events-none" />
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#00DC82]/10 rounded-full mix-blend-screen filter blur-3xl animate-pulse-glow opacity-10 pointer-events-none" />
+        <div className="absolute top-20 left-10 w-72 h-72 bg-emerald-500/20 rounded-full mix-blend-screen animate-float opacity-20 pointer-events-none" />
+        <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#00DC82]/10 rounded-full mix-blend-screen animate-pulse-glow opacity-10 pointer-events-none" />
       </section>
 
       {/* All tests - the five hardware tests */}
@@ -117,7 +117,7 @@ export default async function HomePage() {
       </section>
 
       {/* Featured Tools Grid - Modern Cards */}
-      <section className="section bg-gradient-to-b from-slate-950 to-slate-900 content-auto">
+      <section className="section bg-linear-to-b from-slate-950 to-slate-900 content-auto">
         <div className="container">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 gradient-text">
@@ -141,7 +141,7 @@ export default async function HomePage() {
                     className="absolute inset-0 transition-transform duration-300 group-hover:scale-110"
                     style={{ backgroundColor: tool.color }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
                 </div>
                 <div className="relative">
                   <h3 className="font-bold text-lg text-white mb-2 group-hover:text-[#00DC82] transition-colors">
@@ -196,16 +196,16 @@ export default async function HomePage() {
       </section>
 
       {/* Dead Pixel Fixer Banner - Premium CTA */}
-      <section className="relative py-16 md:py-24 overflow-hidden bg-gradient-to-r from-slate-900 via-slate-900 to-slate-950 content-auto">
+      <section className="relative py-16 md:py-24 overflow-hidden bg-linear-to-r from-slate-900 via-slate-900 to-slate-950 content-auto">
         {/* Animated background effects */}
         <div className="absolute inset-0 opacity-30">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-[#00DC82] rounded-full mix-blend-screen filter blur-3xl animate-float opacity-20" />
-          <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-cyan-500 rounded-full mix-blend-screen filter blur-3xl animate-pulse-glow opacity-20" />
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-[#00DC82] rounded-full mix-blend-screen animate-float opacity-20" />
+          <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-cyan-500 rounded-full mix-blend-screen animate-pulse-glow opacity-20" />
         </div>
 
         <div className="container relative z-10">
           <div className="max-w-4xl mx-auto">
-            <div className="bg-gradient-to-r from-[#00DC82]/20 to-cyan-500/20 border border-[#00DC82]/40 rounded-2xl p-8 md:p-12 backdrop-blur-sm hover:border-[#00DC82]/60 transition-all duration-300">
+            <div className="bg-linear-to-r from-[#00DC82]/20 to-cyan-500/20 border border-[#00DC82]/40 rounded-2xl p-8 md:p-12 hover:border-[#00DC82]/60 transition-all duration-300">
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00DC82]/10 border border-[#00DC82]/50 mb-6">
                 <Sparkles className="w-4 h-4 text-[#00DC82]" />
@@ -216,7 +216,7 @@ export default async function HomePage() {
               <div className="mb-8">
                 <h2 className="text-3xl md:text-5xl font-bold mb-4">
                   <span className="block text-white mb-2">{translate('featured_tool_subtitle')}</span>
-                  <span className="block bg-gradient-to-r from-[#00DC82] to-emerald-400 bg-clip-text text-transparent">{translate('featured_tool_title')}</span>
+                  <span className="block bg-linear-to-r from-[#00DC82] to-emerald-400 bg-clip-text text-transparent">{translate('featured_tool_title')}</span>
                 </h2>
                 <p className="text-lg text-slate-300 leading-relaxed max-w-2xl">
                   {translate('featured_tool_desc')}
@@ -226,21 +226,21 @@ export default async function HomePage() {
               {/* Features List */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 py-6 border-t border-[#00DC82]/20">
                 <div className="flex gap-3">
-                  <Check className="w-5 h-5 text-[#00DC82] flex-shrink-0 mt-0.5" />
+                  <Check className="w-5 h-5 text-[#00DC82] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-white">{translate('featured_tool_feature1_title')}</p>
                     <p className="text-sm text-slate-400">{translate('featured_tool_feature1_desc')}</p>
                   </div>
                 </div>
                 <div className="flex gap-3">
-                  <Check className="w-5 h-5 text-[#00DC82] flex-shrink-0 mt-0.5" />
+                  <Check className="w-5 h-5 text-[#00DC82] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-white">{translate('featured_tool_feature2_title')}</p>
                     <p className="text-sm text-slate-400">{translate('featured_tool_feature2_desc')}</p>
                   </div>
                 </div>
                 <div className="flex gap-3">
-                  <Check className="w-5 h-5 text-[#00DC82] flex-shrink-0 mt-0.5" />
+                  <Check className="w-5 h-5 text-[#00DC82] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-white">{translate('featured_tool_feature3_title')}</p>
                     <p className="text-sm text-slate-400">{translate('featured_tool_feature3_desc')}</p>
@@ -252,7 +252,7 @@ export default async function HomePage() {
               <div className="flex flex-col sm:flex-row gap-4 items-center">
                 <Link 
                   href={'/dead-pixel-fixer'}
-                  className="flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-[#00DC82] to-emerald-500 text-white font-bold rounded-lg hover:shadow-[0_0_30px_rgba(0,220,130,0.4)] transition-all duration-300 hover:scale-105 group"
+                  className="flex items-center justify-center gap-2 px-8 py-4 bg-linear-to-r from-[#00DC82] to-emerald-500 text-white font-bold rounded-lg hover:shadow-[0_0_30px_rgba(0,220,130,0.4)] transition-all duration-300 hover:scale-105 group"
                 >
                   <span>{translate('featured_tool_cta')}</span>
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -283,10 +283,10 @@ export default async function HomePage() {
         </div>
       </section>
       {/* How to Fix Dead Pixels Section */}
-      <section className="section bg-gradient-to-r from-slate-900 to-slate-950 content-auto">
+      <section className="section bg-linear-to-r from-slate-900 to-slate-950 content-auto">
         <div className="container">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[#00DC82] to-[#1CED8F] bg-clip-text text-transparent">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-linear-to-r from-[#00DC82] to-[#1CED8F] bg-clip-text text-transparent">
               {translate('dead_pixel_fix_title' as any)}
             </h2>
             <p className="text-lg text-slate-300 max-w-3xl mx-auto">
@@ -335,17 +335,17 @@ export default async function HomePage() {
               <Shield className="w-6 h-6 text-[#00DC82]" />
               {translate('dead_pixel_fix_success_title' as any)}
             </h3>
-            <ul className="space-y-3">
+            <ul className="stack-y-3">
               <li className="flex items-start gap-3 text-slate-300">
-                <Check className="w-5 h-5 text-[#00DC82] mt-1 flex-shrink-0" />
+                <Check className="w-5 h-5 text-[#00DC82] mt-1 shrink-0" />
                 <span>{translate('dead_pixel_fix_success_note1' as any)}</span>
               </li>
               <li className="flex items-start gap-3 text-slate-300">
-                <Check className="w-5 h-5 text-[#00DC82] mt-1 flex-shrink-0" />
+                <Check className="w-5 h-5 text-[#00DC82] mt-1 shrink-0" />
                 <span>{translate('dead_pixel_fix_success_note2' as any)}</span>
               </li>
               <li className="flex items-start gap-3 text-slate-300">
-                <Check className="w-5 h-5 text-[#00DC82] mt-1 flex-shrink-0" />
+                <Check className="w-5 h-5 text-[#00DC82] mt-1 shrink-0" />
                 <span>{translate('dead_pixel_fix_success_note3' as any)}</span>
               </li>
             </ul>

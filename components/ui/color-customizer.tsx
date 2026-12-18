@@ -232,27 +232,27 @@ export function ColorCustomizer({
       {/* Toggle button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full py-3 px-4 bg-gradient-to-r from-slate-100 to-slate-50 hover:from-slate-200 hover:to-slate-100 border border-slate-300 rounded-lg font-semibold text-slate-800 transition-all text-center"
+        className="w-full py-3 px-4 bg-linear-to-r from-slate-100 to-slate-50 hover:from-slate-200 hover:to-slate-100 border border-slate-300 rounded-lg font-semibold text-slate-800 transition-all text-center"
       >
         {isOpen ? `▼ ${translate('color_customizer_toggle')}` : `▶ ${translate('color_customizer_toggle')}`}
       </button>
 
       {/* Customizer panel */}
       {isOpen && (
-        <div className="mt-4 p-6 bg-white border border-slate-200 rounded-lg space-y-6">
+        <div className="mt-4 p-6 bg-white border border-slate-200 rounded-lg stack-y-6">
           {/* Tone slider */}
           <div>
             <label className="block text-sm font-semibold text-slate-700 mb-3">
               {translate('color_customizer_tone_label')}
             </label>
-            <div className="space-y-2">
+            <div className="stack-y-2">
               <input
                 type="range"
                 min="0"
                 max="100"
                 value={tone}
                 onChange={handleToneChange}
-                className="w-full h-2 bg-gradient-to-r from-black to-white rounded-lg appearance-none cursor-pointer accent-cyan-600"
+                className="w-full h-2 bg-linear-to-r from-black to-white rounded-lg appearance-none cursor-pointer accent-cyan-600"
               />
               <div className="flex justify-between text-xs text-slate-500">
                 <span>{translate('color_customizer_darker')}</span>
@@ -286,11 +286,11 @@ export function ColorCustomizer({
                 value={hexInput}
                 onChange={handleHexInputChange}
                 maxLength={7}
-                className="flex-1 px-3 py-2 border border-slate-300 rounded-lg font-mono text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                className="flex-1 px-3 py-2 border border-slate-300 rounded-lg font-mono text-sm text-slate-900 bg-white focus:outline-hidden focus:ring-2 focus:ring-cyan-500"
                 placeholder="#000000"
               />
               <div
-                className="w-12 h-10 rounded-lg border-2 border-slate-300 flex-shrink-0"
+                className="w-12 h-10 rounded-lg border-2 border-slate-300 shrink-0"
                 style={{ backgroundColor: customColor }}
               />
             </div>
@@ -313,7 +313,7 @@ export function ColorCustomizer({
                     max="255"
                     value={rgb[channel]}
                     onChange={(e) => handleRgbChange(e, channel)}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-center font-mono text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-center font-mono text-sm text-slate-900 bg-white focus:outline-hidden focus:ring-2 focus:ring-cyan-500"
                   />
                 </div>
               ))}

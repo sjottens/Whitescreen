@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function MonitorBuyingGuidePage() {
   return (
     <>
-      <section className="section py-12 bg-gradient-to-br from-blue-50 to-slate-50">
+      <section className="section py-12 bg-linear-to-br from-blue-50 to-slate-50">
         <div className="container">
           <div className="max-w-3xl mx-auto mt-8">
             <h1 className="text-4xl font-bold mb-4">Complete Monitor Buying Guide</h1>
@@ -176,7 +176,7 @@ export default async function MonitorBuyingGuidePage() {
       <section className="section py-12 bg-slate-50">
         <div className="container max-w-3xl">
           <h2 className="text-3xl font-bold mb-8">Frequently Asked Questions</h2>
-          <div className="space-y-6">
+          <div className="stack-y-6">
             <div className="bg-white p-6 rounded-lg shadow">
               <h3 className="text-xl font-bold mb-2">Is 1ms response time really necessary?</h3>
               <p>For competitive esports, yes. For gaming and general use, 2-5ms is imperceptible. Most people won't notice the difference.</p>

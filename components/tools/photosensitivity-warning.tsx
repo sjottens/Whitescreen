@@ -13,7 +13,7 @@ export default function PhotosensitivityWarning({ children }: { children?: React
   return (
     <div role="alert" className="rounded-lg border border-amber-400 bg-amber-50 p-4 text-amber-900">
       <p className="flex items-center gap-2 font-bold">
-        <AlertTriangle className="w-5 h-5 flex-shrink-0" />
+        <AlertTriangle className="w-5 h-5 shrink-0" />
         {TITLE}
       </p>
       <p className="mt-1 text-sm">{BODY}</p>
