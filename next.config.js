@@ -128,6 +128,13 @@ const nextConfig = {
                 has: [{ type: 'host', value: '(?<host>.*)\\.vercel\\.app' }],
                 headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
             },
+            // The Netlify site (*.netlify.app, incl. deploy previews) is a test
+            // copy - keep it out of the index too.
+            {
+                source: '/:path*',
+                has: [{ type: 'host', value: '(?<host>.*)\\.netlify\\.app' }],
+                headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+            },
             // Cache static assets
             {
                 source: '/fonts/:path*',
