@@ -118,7 +118,7 @@ export default async function TestBeforeReturningPage() {
         suppressHydrationWarning
       />
 
-      <section className="section py-12 bg-gradient-to-br from-blue-50 to-slate-50">
+      <section className="section py-12 bg-linear-to-br from-blue-50 to-slate-50">
         <div className="container">
           <div className="max-w-3xl mx-auto mt-8">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
@@ -148,10 +148,10 @@ export default async function TestBeforeReturningPage() {
           </div>
 
           {/* The checklist */}
-          <div className="mt-12 space-y-6">
+          <div className="mt-12 stack-y-6">
             {CHECKLIST.map((item) => (
               <div key={item.n} className="card p-6 flex gap-5">
-                <div className="flex-shrink-0 w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">
+                <div className="shrink-0 w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">
                   {item.n}
                 </div>
                 <div>
@@ -222,7 +222,7 @@ export default async function TestBeforeReturningPage() {
       <section className="section py-12 bg-slate-50">
         <div className="container max-w-3xl">
           <h2 className="text-3xl font-bold mb-8">Frequently Asked Questions</h2>
-          <div className="space-y-6">
+          <div className="stack-y-6">
             {faqItems.map((item) => (
               <div key={item.question} className="bg-white p-6 rounded-lg shadow">
                 <h3 className="text-xl font-bold mb-2">{item.question}</h3>

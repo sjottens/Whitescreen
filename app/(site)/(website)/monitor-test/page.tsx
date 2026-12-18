@@ -184,7 +184,7 @@ export default async function MonitorTestPage() {
       />
 
       {/* Header Section */}
-      <section className="py-12 md:py-16 bg-gradient-to-br from-slate-50 to-cyan-50">
+      <section className="py-12 md:py-16 bg-linear-to-br from-slate-50 to-cyan-50">
         <div className="container max-w-4xl">
           <div className="flex items-center gap-3 mb-4">
             <Monitor className="w-8 h-8 text-blue-600" />
@@ -218,7 +218,7 @@ export default async function MonitorTestPage() {
                     </h3>
                     <p className="text-sm text-slate-600 mt-1">{translate(card.descKey as any)}</p>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-blue-400 group-hover:text-blue-600 transition-colors flex-shrink-0 mt-1" />
+                  <ArrowRight className="w-4 h-4 text-blue-400 group-hover:text-blue-600 transition-colors shrink-0 mt-1" />
                 </div>
               </Link>
             ))}
@@ -237,7 +237,7 @@ export default async function MonitorTestPage() {
                   </h3>
                   <p className="text-sm text-slate-600 mt-1">{translate('monitor_test_hub_card_gaming_desc' as any)}</p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-blue-400 group-hover:text-blue-600 transition-colors flex-shrink-0 mt-1" />
+                <ArrowRight className="w-4 h-4 text-blue-400 group-hover:text-blue-600 transition-colors shrink-0 mt-1" />
               </div>
             </Link>
 
@@ -254,7 +254,7 @@ export default async function MonitorTestPage() {
                   </h3>
                   <p className="text-sm text-slate-600 mt-1">{translate('monitor_test_hub_card_buying_guide_desc' as any)}</p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-blue-400 group-hover:text-blue-600 transition-colors flex-shrink-0 mt-1" />
+                <ArrowRight className="w-4 h-4 text-blue-400 group-hover:text-blue-600 transition-colors shrink-0 mt-1" />
               </div>
             </Link>
 
@@ -272,7 +272,7 @@ export default async function MonitorTestPage() {
                   </h3>
                   <p className="text-sm text-slate-600 mt-1">{translate('monitor_test_hub_card_returning_desc' as any)}</p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-blue-400 group-hover:text-blue-600 transition-colors flex-shrink-0 mt-1" />
+                <ArrowRight className="w-4 h-4 text-blue-400 group-hover:text-blue-600 transition-colors shrink-0 mt-1" />
               </div>
             </Link>
           </div>
@@ -287,7 +287,7 @@ export default async function MonitorTestPage() {
             Many &quot;faults&quot; found in the first minute come from the setup rather than the screen. Sort these out
             first:
           </p>
-          <ol className="space-y-4 list-none pl-0">
+          <ol className="stack-y-4 list-none pl-0">
             {PREP.map((item, idx) => (
               <li key={item.title} className="card p-5 mb-0 flex gap-4">
                 <span className="text-xs font-mono text-blue-500 mt-1">{String(idx + 1).padStart(2, '0')}</span>
@@ -306,7 +306,7 @@ export default async function MonitorTestPage() {
         <div className="container max-w-4xl">
           <h2 className="text-3xl font-bold mb-3 text-slate-900">Which Test Do You Need?</h2>
           <p className="text-slate-600 mb-8">Already noticed something odd? Start with the test that matches it.</p>
-          <ul className="space-y-3 list-none pl-0">
+          <ul className="stack-y-3 list-none pl-0">
             {SYMPTOMS.map((item) => (
               <li key={item.symptom} className="card p-5 mb-0">
                 <p className="font-semibold text-slate-900 mb-1">{item.symptom}</p>
@@ -374,7 +374,7 @@ export default async function MonitorTestPage() {
       <section className="section-alt">
         <div className="container max-w-4xl">
           <h2 className="text-3xl font-bold mb-6 text-slate-900">Frequently Asked Questions</h2>
-          <div className="space-y-4">
+          <div className="stack-y-4">
             {EXTRA_FAQS.map((faq) => (
               <div key={faq.question} className="card p-5">
                 <h3 className="font-bold text-slate-900 mb-2">{faq.question}</h3>

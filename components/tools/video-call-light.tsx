@@ -52,7 +52,7 @@ export default function VideoCallLight() {
         <div className="w-full h-full" style={{ backgroundColor: color, opacity: brightness / 100 }} />
       </div>
 
-      <div className="p-6 bg-white space-y-5">
+      <div className="p-6 bg-white stack-y-5">
         <div className="flex flex-wrap gap-3">
           {PRESETS.map((p) => (
             <button

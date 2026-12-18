@@ -195,7 +195,7 @@ export default function DeadPixelFixer({ strings, faqs }: { strings: ClientStrin
       <div className="container py-8 md:py-12">
         {/* Hero Section - AT TOP */}
         <div className="mb-16">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-linear-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
             {translate('dead_pixel_fixer_main_title')}
           </h1>
           <p className="text-xl text-slate-300 leading-relaxed mb-6">
@@ -218,10 +218,10 @@ export default function DeadPixelFixer({ strings, faqs }: { strings: ClientStrin
         </div>
 
         {/* Control Panel */}
-        <div className="bg-gradient-to-b from-slate-900 to-slate-950 rounded-xl border border-slate-700/50 p-8 shadow-xl">
+        <div className="bg-linear-to-b from-slate-900 to-slate-950 rounded-xl border border-slate-700/50 p-8 shadow-xl">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
             {/* Left Column */}
-            <div className="space-y-6">
+            <div className="stack-y-6">
               {/* Mode Selector */}
               <div>
                 <label className="block text-sm font-semibold text-slate-300 mb-3">
@@ -290,12 +290,12 @@ export default function DeadPixelFixer({ strings, faqs }: { strings: ClientStrin
 
             {/* Right Column - Controls */}
             <div className="flex flex-col justify-between">
-              <div className="space-y-3">
+              <div className="stack-y-3">
                 <PhotosensitivityWarning />
                 <button
                   onClick={handleStart}
                   disabled={isRunning}
-                  className="w-full bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3 px-4 rounded-lg transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+                  className="w-full bg-linear-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3 px-4 rounded-lg transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
                   aria-label="Start pixel repair"
                 >
                   <Play className="w-5 h-5" />
@@ -304,7 +304,7 @@ export default function DeadPixelFixer({ strings, faqs }: { strings: ClientStrin
                 <button
                   onClick={handleStop}
                   disabled={!isRunning}
-                  className="w-full bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3 px-4 rounded-lg transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+                  className="w-full bg-linear-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3 px-4 rounded-lg transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
                   aria-label="Stop pixel repair"
                 >
                   <Pause className="w-5 h-5" />
@@ -329,7 +329,7 @@ export default function DeadPixelFixer({ strings, faqs }: { strings: ClientStrin
               </div>
 
               {/* Keyboard Hints */}
-              <div className="bg-slate-800/30 rounded-lg p-4 text-xs text-slate-400 space-y-1">
+              <div className="bg-slate-800/30 rounded-lg p-4 text-xs text-slate-400 stack-y-1">
                 <div className="flex items-start gap-2">
                   <span className="font-semibold text-cyan-400 min-w-fit">ESC</span>
                   <span>{translate('hint_esc')}</span>
@@ -344,7 +344,7 @@ export default function DeadPixelFixer({ strings, faqs }: { strings: ClientStrin
 
           {/* Info Box */}
           <div className="bg-cyan-500/10 border border-cyan-500/30 rounded-lg p-4 flex items-start gap-3">
-            <Info className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-1" />
+            <Info className="w-5 h-5 text-cyan-400 shrink-0 mt-1" />
             <div className="text-sm text-cyan-300">
               <strong>{translate('dead_pixel_fixer_pro_tip')}</strong>
             </div>
@@ -379,12 +379,12 @@ export default function DeadPixelFixer({ strings, faqs }: { strings: ClientStrin
         {/* Quick Start Guide - moved below the tool so the tool itself is
             the first thing users interact with, matching the same
             above-the-fold-tool pattern used on /dead-pixel-test. */}
-        <div className="mb-16 p-8 bg-gradient-to-r from-[#00DC82]/10 to-cyan-500/10 border border-[#00DC82]/30 rounded-xl">
+        <div className="mb-16 p-8 bg-linear-to-r from-[#00DC82]/10 to-cyan-500/10 border border-[#00DC82]/30 rounded-xl">
           <h2 id="how-to-attempt-pixel-repair" className="scroll-mt-24 text-3xl font-bold mb-6 text-white">{translate('dead_pixel_fixer_how_to_title')}</h2>
           <p className="text-lg text-slate-300 leading-relaxed mb-8">
             {translate('dead_pixel_fixer_how_to_intro')}
           </p>
-          <ol className="list-decimal list-inside space-y-4 text-slate-300 mb-8">
+          <ol className="list-decimal list-inside stack-y-4 text-slate-300 mb-8">
             <li className="text-base">
               {translate('dead_pixel_fixer_step1')}
             </li>
@@ -489,7 +489,7 @@ export default function DeadPixelFixer({ strings, faqs }: { strings: ClientStrin
         </div>
 
         {/* Internal Linking Section */}
-        <div className="bg-gradient-to-r from-slate-900 to-slate-950 rounded-xl border border-slate-700/50 p-8 mb-16">
+        <div className="bg-linear-to-r from-slate-900 to-slate-950 rounded-xl border border-slate-700/50 p-8 mb-16">
           <h2 className="text-3xl font-bold mb-6 text-white">{translate('explore_guides_title')}</h2>
           <p className="text-slate-300 mb-8">
             {translate('explore_guides_desc')}

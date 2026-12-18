@@ -33,7 +33,7 @@ export default async function FAQPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(localizedFaqItems)) }}
       />
-      <section className="py-12 md:py-20 bg-gradient-to-br from-slate-50 to-cyan-50">
+      <section className="py-12 md:py-20 bg-linear-to-br from-slate-50 to-cyan-50">
         <div className="container max-w-4xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-slate-900">{translate('faq_title')}</h1>
           <p className="text-xl text-slate-700">
@@ -44,7 +44,7 @@ export default async function FAQPage() {
 
       <section className="section">
         <div className="container max-w-3xl">
-          <div className="space-y-6">
+          <div className="stack-y-6">
             {localizedFaqItems.map((item, index) => (
               <details key={index} className="card cursor-pointer">
                 <summary className="text-lg font-semibold hover:text-cyan-600 transition-colors">

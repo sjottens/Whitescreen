@@ -7,16 +7,6 @@ const config: Config = {
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './lib/**/*.{js,ts,jsx,tsx,mdx}',
   ],
-  // Optimize for mobile-first performance
-  safelist: [],
-  corePlugins: {
-    // Disable rarely-used utilities for smaller bundle
-    animation: true,
-    backdropFilter: false, // disabled on mobile via CSS
-    blur: false, // disabled on mobile via CSS
-    boxShadow: true,
-    filter: false, // disabled on mobile via CSS
-  },
   theme: {
     extend: {
       colors: {
@@ -103,15 +93,6 @@ const config: Config = {
         '5xl': ['48px', { lineHeight: '56px' }],
         '6xl': ['60px', { lineHeight: '68px' }],
       },
-      spacing: {
-        xs: '4px',
-        sm: '8px',
-        md: '16px',
-        lg: '24px',
-        xl: '32px',
-        '2xl': '48px',
-        '3xl': '64px',
-      },
       animation: {
         'fade-in': 'fadeIn 0.3s ease-in-out',
         'slide-up': 'slideUp 0.4s ease-out',
@@ -157,12 +138,6 @@ const config: Config = {
         xl: '12px',
         '2xl': '16px',
         '3xl': '20px',
-      },
-      backdropFilter: {
-        none: 'none',
-        sm: 'blur(4px)',
-        md: 'blur(8px)',
-        lg: 'blur(12px)',
       },
     },
   },

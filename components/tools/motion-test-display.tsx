@@ -157,7 +157,7 @@ export default function MotionTestDisplay({ strings }: MotionTestDisplayProps) {
       </div>
 
       {/* Controls (also available outside fullscreen) */}
-      <div className="space-y-4">
+      <div className="stack-y-4">
         <div className="flex flex-wrap gap-3">
           <Button onClick={() => setIsRunning((v) => !v)} variant="secondary" size="lg">
             {isRunning ? <Pause className="w-5 h-5 mr-2" /> : <Play className="w-5 h-5 mr-2" />}

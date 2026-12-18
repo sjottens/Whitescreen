@@ -8,7 +8,7 @@ export default function ResponseTimeIntro() {
   const gamingHref = '/monitor-buying-guide';
 
   return (
-    <section className="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 py-12 md:py-16">
+    <section className="bg-linear-to-b from-slate-950 via-slate-900 to-slate-950 py-12 md:py-16">
       <div className="container">
         <div className="mb-12">
           <p className="text-base text-slate-400 max-w-3xl leading-relaxed mb-6">
@@ -26,7 +26,7 @@ export default function ResponseTimeIntro() {
           </h2>
 
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-6 backdrop-blur">
+            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-6">
               <div className="flex items-center gap-3 mb-3">
                 <Repeat className="w-5 h-5 text-red-400" />
                 <h3 className="text-lg font-bold text-white">Ghosting</h3>
@@ -36,7 +36,7 @@ export default function ResponseTimeIntro() {
                 slow to fully switch color between frames.
               </p>
             </div>
-            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-6 backdrop-blur">
+            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-6">
               <div className="flex items-center gap-3 mb-3">
                 <TrendingUp className="w-5 h-5 text-amber-400" />
                 <h3 className="text-lg font-bold text-white">Overshoot</h3>
@@ -46,7 +46,7 @@ export default function ResponseTimeIntro() {
                 means your monitor&apos;s overdrive (OD) setting is too aggressive.
               </p>
             </div>
-            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-6 backdrop-blur">
+            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-6">
               <div className="flex items-center gap-3 mb-3">
                 <Zap className="w-5 h-5 text-blue-400" />
                 <h3 className="text-lg font-bold text-white">Motion Blur</h3>
@@ -59,7 +59,7 @@ export default function ResponseTimeIntro() {
           </div>
         </div>
 
-        <div className="mb-12 bg-slate-900/50 border border-cyan-500/30 rounded-lg p-6 backdrop-blur">
+        <div className="mb-12 bg-slate-900/50 border border-cyan-500/30 rounded-lg p-6">
           <h2 id="before-you-blame-the-monitor" className="scroll-mt-24 text-2xl font-bold text-white mb-3">Before You Blame the Monitor</h2>
           <p className="text-slate-300">
             Open your monitor&apos;s on-screen menu and check the overdrive setting (often labeled OD, Response

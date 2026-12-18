@@ -57,11 +57,11 @@ export default function Navigation({ labels }: NavigationProps) {
       {isOpen && (
         <div
           id="mobile-menu"
-          className="absolute top-full left-0 right-0 z-50 max-h-[calc(100vh-72px)] overflow-y-auto border-b border-slate-700 bg-gradient-to-b from-slate-900 to-slate-950 shadow-2xl xl:hidden"
+          className="absolute top-full left-0 right-0 z-50 max-h-[calc(100vh-72px)] overflow-y-auto border-b border-slate-700 bg-linear-to-b from-slate-900 to-slate-950 shadow-2xl xl:hidden"
         >
           <nav aria-label="Main" className="container py-6">
             <p className="mb-2 px-4 text-xs font-semibold uppercase tracking-wide text-slate-400">Tests</p>
-            <ul className="list-none space-y-1 pl-0">
+            <ul className="list-none stack-y-1 pl-0">
               {HARDWARE_TOOLS.map((tool) => (
                 <li key={tool.id} className="mb-0">
                   <Link href={tool.path} className={mobileLink} onClick={() => setIsOpen(false)}>
@@ -73,7 +73,7 @@ export default function Navigation({ labels }: NavigationProps) {
 
             <div className="my-3 border-t border-slate-700/50" />
 
-            <ul className="list-none space-y-1 pl-0">
+            <ul className="list-none stack-y-1 pl-0">
               <li className="mb-0">
                 <Link href="/dead-pixel-fixer" className={mobileLink} onClick={() => setIsOpen(false)}>
                   Dead Pixel Fixer

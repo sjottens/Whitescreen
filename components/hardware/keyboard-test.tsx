@@ -62,7 +62,7 @@ function Board({
         return (
           <div key={k.code} className="absolute p-[2px] sm:p-[3px]" style={keyStyle(k, width, height)}>
             <div
-              className={`flex h-full w-full items-center justify-center overflow-hidden rounded-[3px] text-[8px] font-semibold leading-none sm:rounded-md sm:text-[11px] md:text-xs ${
+              className={`flex h-full w-full items-center justify-center overflow-hidden rounded-[3px] text-[8px]/none font-semibold sm:rounded-md sm:text-[11px] md:text-xs ${
                 state === 'pressed'
                   ? 'bg-cyan-300 text-slate-950'
                   : state === 'tested'
@@ -186,7 +186,7 @@ export default function KeyboardTest() {
 
   return (
     <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3 md:p-5">
-      <p className="mb-3 hidden text-sm text-slate-300 [@media(pointer:coarse)]:block">
+      <p className="mb-3 hidden text-sm text-slate-300 pointer-coarse:block">
         This test is made for physical keyboards. If you have one connected to your phone or tablet, go ahead.
         Otherwise, open this page on a computer.
       </p>
@@ -204,7 +204,7 @@ export default function KeyboardTest() {
                 onChange={() => setLayout(name)}
                 className="peer sr-only"
               />
-              <span className="block rounded-lg border border-slate-600 px-3 py-1.5 text-sm font-semibold text-slate-200 peer-checked:border-[#00DC82] peer-checked:bg-[#00DC82] peer-checked:text-slate-950 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan-500">
+              <span className="block rounded-lg border border-slate-600 px-3 py-1.5 text-sm font-semibold text-slate-200 peer-checked:border-[#00DC82] peer-checked:bg-[#00DC82] peer-checked:text-slate-950 peer-focus-visible:outline-solid peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan-500">
                 {name === 'ansi' ? 'ANSI (US)' : 'ISO (EU)'}
               </span>
             </label>
@@ -245,7 +245,7 @@ export default function KeyboardTest() {
             e.preventDefault();
             activate();
           }}
-          className="relative flex-1 cursor-pointer rounded-lg bg-slate-950/50 p-1 outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+          className="relative flex-1 cursor-pointer rounded-lg bg-slate-950/50 p-1 outline-hidden focus-visible:ring-2 focus-visible:ring-cyan-500"
         >
           <Board keys={keys} width={BOARD_WIDTH} height={BOARD_HEIGHT} pressed={pressed} tested={tested} labelFor={labelFor} />
           {!active && (

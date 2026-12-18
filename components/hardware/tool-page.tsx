@@ -79,7 +79,7 @@ export default function ToolPage({
           <h2 id="toc-heading" className="mb-3 text-lg font-semibold text-slate-100">
             On this page
           </h2>
-          <ol className="list-decimal space-y-1 pl-5 text-slate-300">
+          <ol className="list-decimal stack-y-1 pl-5 text-slate-300">
             {[...toc, { id: 'faq-heading', label: 'Frequently Asked Questions' }].map((item) => (
               <li key={item.id} className="mb-0">
                 <a href={`#${item.id}`} className="text-cyan-300 hover:underline">
@@ -99,14 +99,14 @@ export default function ToolPage({
         <h2 id="faq-heading" className="mb-4 scroll-mt-24 text-2xl md:text-3xl">
           Frequently Asked Questions
         </h2>
-        <div className="space-y-3">
+        <div className="stack-y-3">
           {faqs.map((faq) => (
             <details key={faq.question} className="group rounded-xl border border-slate-700 bg-slate-900/60">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl p-4 font-semibold text-slate-100 focus-ring [&::-webkit-details-marker]:hidden">
                 {faq.question}
                 <svg
                   viewBox="0 0 20 20"
-                  className="h-5 w-5 flex-shrink-0 text-slate-400 group-open:rotate-180"
+                  className="h-5 w-5 shrink-0 text-slate-400 group-open:rotate-180"
                   aria-hidden="true"
                 >
                   <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />

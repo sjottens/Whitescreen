@@ -142,7 +142,7 @@ export default function PixelDensityCalculator({ strings }: PixelDensityCalculat
 
       {/* Results */}
       {result && (
-        <div className="bg-gradient-to-br from-slate-50 to-emerald-50 p-8 rounded-lg border-2 border-emerald-700">
+        <div className="bg-linear-to-br from-slate-50 to-emerald-50 p-8 rounded-lg border-2 border-emerald-700">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
               <p className="text-sm text-slate-600 mb-2">{translate('pixel_density_ppi_label')}</p>
@@ -163,12 +163,12 @@ export default function PixelDensityCalculator({ strings }: PixelDensityCalculat
           {/* Quality Indicators */}
           <div className="mt-6 pt-6 border-t border-slate-200">
             <p className="text-sm font-semibold text-slate-900 mb-4">{translate('pixel_density_quality_indicators_label')}</p>
-            <div className="space-y-3">
+            <div className="stack-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-slate-700">{translate('pixel_density_sharpness_label')}</span>
                 <div className="w-32 h-2 bg-slate-200 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-red-500 to-green-500"
+                    className="h-full bg-linear-to-r from-red-500 to-green-500"
                     style={{ width: `${Math.min((result.ppi / 220) * 100, 100)}%` }}
                   ></div>
                 </div>
@@ -177,7 +177,7 @@ export default function PixelDensityCalculator({ strings }: PixelDensityCalculat
                 <span className="text-sm text-slate-700">{translate('pixel_density_text_clarity_label')}</span>
                 <div className="w-32 h-2 bg-slate-200 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-red-500 to-green-500"
+                    className="h-full bg-linear-to-r from-red-500 to-green-500"
                     style={{ width: `${Math.min((result.ppi / 170) * 100, 100)}%` }}
                   ></div>
                 </div>
@@ -186,7 +186,7 @@ export default function PixelDensityCalculator({ strings }: PixelDensityCalculat
                 <span className="text-sm text-slate-700">{translate('pixel_density_professional_use_label')}</span>
                 <div className="w-32 h-2 bg-slate-200 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-red-500 to-green-500"
+                    className="h-full bg-linear-to-r from-red-500 to-green-500"
                     style={{ width: `${Math.min((result.ppi / 220) * 100, 100)}%` }}
                   ></div>
                 </div>
@@ -199,7 +199,7 @@ export default function PixelDensityCalculator({ strings }: PixelDensityCalculat
       {/* Reference Guide */}
       <div className="mt-8 p-6 bg-slate-50 rounded-lg border border-slate-200">
         <h3 className="font-semibold text-slate-900 mb-3">📊 {translate('pixel_density_reference_guide_title')}</h3>
-        <div className="text-sm space-y-2 text-slate-700">
+        <div className="text-sm stack-y-2 text-slate-700">
           <div className="flex items-center gap-2">
             <span className="w-4 h-4 bg-red-500 rounded"></span>
             <span>{translate('pixel_density_reference_low')}</span>

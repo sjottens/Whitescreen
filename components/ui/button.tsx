@@ -25,7 +25,7 @@ interface LinkButtonProps extends Omit<ButtonProps, 'onClick' | 'type'> {
 }
 
 const variantClasses = {
-  primary: 'bg-gradient-to-r from-[#00DC82] to-emerald-500 text-slate-900 font-semibold hover:from-[#1CED8F] hover:to-emerald-400 active:from-[#00B966] active:to-emerald-600 shadow-lg hover:shadow-xl hover:shadow-emerald-500/30 hover:scale-105 disabled:from-slate-600 disabled:to-slate-600 disabled:text-slate-200 disabled:shadow-none disabled:scale-100',
+  primary: 'bg-linear-to-r from-[#00DC82] to-emerald-500 text-slate-900 font-semibold hover:from-[#1CED8F] hover:to-emerald-400 active:from-[#00B966] active:to-emerald-600 shadow-lg hover:shadow-xl hover:shadow-emerald-500/30 hover:scale-105 disabled:from-slate-600 disabled:to-slate-600 disabled:text-slate-200 disabled:shadow-none disabled:scale-100',
   secondary: 'bg-slate-800 text-slate-100 border border-slate-700 hover:bg-slate-700 hover:border-[#00DC82]/50 active:bg-slate-600 shadow-md disabled:bg-slate-700 disabled:text-slate-400 disabled:shadow-none',
   outline: 'border-2 border-[#00DC82] text-[#00DC82] font-semibold hover:bg-[#00DC82] hover:text-slate-900 active:bg-emerald-600 active:border-emerald-600 shadow-md hover:shadow-lg hover:shadow-emerald-500/30 disabled:border-slate-600 disabled:bg-transparent disabled:text-slate-500',
   ghost: 'text-slate-200 hover:bg-slate-800 hover:text-[#00DC82] active:bg-slate-700 disabled:bg-transparent disabled:text-slate-500',

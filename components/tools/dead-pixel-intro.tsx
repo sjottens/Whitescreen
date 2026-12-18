@@ -6,18 +6,18 @@ import { AlertCircle, ArrowRight, CheckCircle, XCircle } from 'lucide-react';
 export default function DeadPixelIntro() {
   const fixerHref = '/dead-pixel-fixer';
   return (
-    <section className="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 py-12 md:py-16">
+    <section className="bg-linear-to-b from-slate-950 via-slate-900 to-slate-950 py-12 md:py-16">
       <div className="container">
         <div className="grid md:grid-cols-3 gap-4 mb-12">
-          <div className="bg-slate-900/50 border border-emerald-500/30 rounded-lg p-4 backdrop-blur">
+          <div className="bg-slate-900/50 border border-emerald-500/30 rounded-lg p-4">
             <div className="text-emerald-400 font-bold text-2xl mb-1">100%</div>
             <p className="text-slate-300 text-sm">Free to Use</p>
           </div>
-          <div className="bg-slate-900/50 border border-emerald-500/30 rounded-lg p-4 backdrop-blur">
+          <div className="bg-slate-900/50 border border-emerald-500/30 rounded-lg p-4">
             <div className="text-emerald-400 font-bold text-2xl mb-1">16 Colors</div>
             <p className="text-slate-300 text-sm">Comprehensive Detection</p>
           </div>
-          <div className="bg-slate-900/50 border border-emerald-500/30 rounded-lg p-4 backdrop-blur">
+          <div className="bg-slate-900/50 border border-emerald-500/30 rounded-lg p-4">
             <div className="text-emerald-400 font-bold text-2xl mb-1">Instant</div>
             <p className="text-slate-300 text-sm">Results in Seconds</p>
           </div>
@@ -32,7 +32,7 @@ export default function DeadPixelIntro() {
 
           <div className="grid md:grid-cols-2 gap-8">
             {/* Dead Pixels */}
-            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-6 backdrop-blur hover:border-emerald-500/50 transition-colors">
+            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-6 hover:border-emerald-500/50 transition-colors">
               <div className="flex items-center gap-3 mb-4">
                 <XCircle className="w-6 h-6 text-red-400" />
                 <h3 className="text-xl font-bold text-white">Dead Pixels</h3>
@@ -40,7 +40,7 @@ export default function DeadPixelIntro() {
               <p className="text-slate-300 mb-4">
                 Pixels that are not receiving power and appear as small dark/black dots on your display. They fail to illuminate regardless of color changes.
               </p>
-              <ul className="space-y-2 text-slate-400">
+              <ul className="stack-y-2 text-slate-400">
                 <li>• Appear as black or dark spots</li>
                 <li>• Permanent defect (hard to fix)</li>
                 <li>• More common than stuck pixels</li>
@@ -48,7 +48,7 @@ export default function DeadPixelIntro() {
             </div>
 
             {/* Stuck Pixels */}
-            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-6 backdrop-blur hover:border-emerald-500/50 transition-colors">
+            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-6 hover:border-emerald-500/50 transition-colors">
               <div className="flex items-center gap-3 mb-4">
                 <CheckCircle className="w-6 h-6 text-blue-400" />
                 <h3 className="text-xl font-bold text-white">Stuck Pixels</h3>
@@ -56,7 +56,7 @@ export default function DeadPixelIntro() {
               <p className="text-slate-300 mb-4">
                 Pixels "stuck" in the ON position, displaying a single color (usually red, green, or blue). They may respond to physical pressure or heat.
               </p>
-              <ul className="space-y-2 text-slate-400 mb-4">
+              <ul className="stack-y-2 text-slate-400 mb-4">
                 <li>• Appear as colored dots (RGB)</li>
                 <li>• Sometimes fixable with tools/methods</li>
                 <li>• Less common but more noticeable</li>
@@ -79,7 +79,7 @@ export default function DeadPixelIntro() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Black pixel */}
-            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-4 backdrop-blur">
+            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-4">
               <div className="w-full h-24 bg-white rounded mb-4 flex items-center justify-center">
                 <div className="w-2 h-2 bg-black rounded-full shadow-md"></div>
               </div>
@@ -90,7 +90,7 @@ export default function DeadPixelIntro() {
             </div>
 
             {/* Red stuck */}
-            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-4 backdrop-blur">
+            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-4">
               <div className="w-full h-24 bg-white rounded mb-4 flex items-center justify-center">
                 <div className="w-2 h-2 bg-red-500 rounded-full shadow-md"></div>
               </div>
@@ -101,7 +101,7 @@ export default function DeadPixelIntro() {
             </div>
 
             {/* Green stuck */}
-            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-4 backdrop-blur">
+            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-4">
               <div className="w-full h-24 bg-white rounded mb-4 flex items-center justify-center">
                 <div className="w-2 h-2 bg-green-500 rounded-full shadow-md"></div>
               </div>
@@ -112,7 +112,7 @@ export default function DeadPixelIntro() {
             </div>
 
             {/* Blue stuck */}
-            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-4 backdrop-blur">
+            <div className="bg-slate-900/50 border border-slate-700 rounded-lg p-4">
               <div className="w-full h-24 bg-white rounded mb-4 flex items-center justify-center">
                 <div className="w-2 h-2 bg-blue-500 rounded-full shadow-md"></div>
               </div>
@@ -130,10 +130,10 @@ export default function DeadPixelIntro() {
             How to Use This Dead Pixel Test
           </h2>
 
-          <div className="bg-slate-900/50 border border-emerald-500/30 rounded-lg p-8 backdrop-blur">
-            <ol className="space-y-4">
+          <div className="bg-slate-900/50 border border-emerald-500/30 rounded-lg p-8">
+            <ol className="stack-y-4">
               <li className="flex gap-4">
-                <span className="flex-shrink-0 w-8 h-8 bg-emerald-500 text-slate-900 rounded-full flex items-center justify-center font-bold">
+                <span className="shrink-0 w-8 h-8 bg-emerald-500 text-slate-900 rounded-full flex items-center justify-center font-bold">
                   1
                 </span>
                 <div>
@@ -144,7 +144,7 @@ export default function DeadPixelIntro() {
                 </div>
               </li>
               <li className="flex gap-4">
-                <span className="flex-shrink-0 w-8 h-8 bg-emerald-500 text-slate-900 rounded-full flex items-center justify-center font-bold">
+                <span className="shrink-0 w-8 h-8 bg-emerald-500 text-slate-900 rounded-full flex items-center justify-center font-bold">
                   2
                 </span>
                 <div>
@@ -155,7 +155,7 @@ export default function DeadPixelIntro() {
                 </div>
               </li>
               <li className="flex gap-4">
-                <span className="flex-shrink-0 w-8 h-8 bg-emerald-500 text-slate-900 rounded-full flex items-center justify-center font-bold">
+                <span className="shrink-0 w-8 h-8 bg-emerald-500 text-slate-900 rounded-full flex items-center justify-center font-bold">
                   3
                 </span>
                 <div>
@@ -168,7 +168,7 @@ export default function DeadPixelIntro() {
                 </div>
               </li>
               <li className="flex gap-4">
-                <span className="flex-shrink-0 w-8 h-8 bg-emerald-500 text-slate-900 rounded-full flex items-center justify-center font-bold">
+                <span className="shrink-0 w-8 h-8 bg-emerald-500 text-slate-900 rounded-full flex items-center justify-center font-bold">
                   4
                 </span>
                 <div>
@@ -184,7 +184,7 @@ export default function DeadPixelIntro() {
 
 
         {/* Warranty Info */}
-        <div className="bg-gradient-to-r from-emerald-500/10 to-blue-500/10 border border-emerald-500/30 rounded-lg p-8 backdrop-blur">
+        <div className="bg-linear-to-r from-emerald-500/10 to-blue-500/10 border border-emerald-500/30 rounded-lg p-8">
           <h2 id="warranty-information" className="scroll-mt-24 text-2xl font-bold text-white mb-4">
             💡 Warranty Information
           </h2>
@@ -197,7 +197,7 @@ export default function DeadPixelIntro() {
         </div>
 
         {/* Related Tool Callout - links to the Dead Pixel Fixer for stuck-pixel repair attempts */}
-        <div className="mt-8 bg-gradient-to-r from-cyan-500/10 to-emerald-500/10 border border-cyan-500/30 rounded-lg p-8 backdrop-blur flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div className="mt-8 bg-linear-to-r from-cyan-500/10 to-emerald-500/10 border border-cyan-500/30 rounded-lg p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
             <h2 id="found-a-stuck-pixel-not-a-dead-one" className="scroll-mt-24 text-2xl font-bold text-white mb-2">Found a stuck pixel, not a dead one?</h2>
             <p className="text-slate-300">
@@ -206,7 +206,7 @@ export default function DeadPixelIntro() {
           </div>
           <Link
             href={fixerHref}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-500 to-emerald-500 text-white font-bold rounded-lg hover:shadow-lg hover:shadow-cyan-500/30 transition-all duration-200 hover:scale-105 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-linear-to-r from-cyan-500 to-emerald-500 text-white font-bold rounded-lg hover:shadow-lg hover:shadow-cyan-500/30 transition-all duration-200 hover:scale-105 whitespace-nowrap"
           >
             Try Dead Pixel Fixer <ArrowRight className="w-5 h-5" />
           </Link>

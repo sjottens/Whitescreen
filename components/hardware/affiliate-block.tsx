@@ -20,7 +20,7 @@ export default function AffiliateBlock({ tool, heading, text }: AffiliateBlockPr
           {heading}
         </h2>
         <p className="mb-5 text-slate-300">{text}</p>
-        <ul className="list-none space-y-3 pl-0">
+        <ul className="list-none stack-y-3 pl-0">
           {products.map((product) => (
             <li key={product.url} className="mb-0">
               <a

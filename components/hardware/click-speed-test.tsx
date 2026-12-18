@@ -144,7 +144,7 @@ export default function ClickSpeedTest() {
                 onChange={() => selectDuration(d)}
                 className="peer sr-only"
               />
-              <span className="block rounded-lg border border-slate-600 px-3 py-1.5 text-sm font-semibold text-slate-200 peer-checked:border-[#00DC82] peer-checked:bg-[#00DC82] peer-checked:text-slate-950 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan-500 peer-disabled:opacity-50">
+              <span className="block rounded-lg border border-slate-600 px-3 py-1.5 text-sm font-semibold text-slate-200 peer-checked:border-[#00DC82] peer-checked:bg-[#00DC82] peer-checked:text-slate-950 peer-focus-visible:outline-solid peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan-500 peer-disabled:opacity-50">
                 {d}s
               </span>
             </label>
@@ -190,7 +190,7 @@ export default function ClickSpeedTest() {
         {running ? <span className="font-mono text-5xl tabular-nums">{clicks}</span> : areaLabel}
       </button>
 
-      <div className="mt-4 min-h-[5.5rem]" aria-live="polite">
+      <div className="mt-4 min-h-22" aria-live="polite">
         {result ? (
           <div>
             <p className="mb-1 text-slate-100">

@@ -48,8 +48,8 @@ export default function BrightnessTest({ strings }: BrightnessTestProps) {
   // read the photosensitivity warning and chosen to start.
   const [flickerAcknowledged, setFlickerAcknowledged] = useState(false);
   const screenRef = useRef<HTMLDivElement>(null);
-  const autoCycleRef = useRef<NodeJS.Timeout>();
-  const flickerRef = useRef<NodeJS.Timeout>();
+  const autoCycleRef = useRef<NodeJS.Timeout | undefined>(undefined);
+  const flickerRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   const currentLevel = GRAY_LEVELS[currentLevelIndex];
 
@@ -176,8 +176,8 @@ export default function BrightnessTest({ strings }: BrightnessTestProps) {
   // Render gradient display
   const renderGradient = () => {
     return (
-      <div className="w-full h-full bg-gradient-to-r from-black to-white flex flex-col items-center justify-center">
-        <div className="text-white text-center drop-shadow-lg">
+      <div className="w-full h-full bg-linear-to-r from-black to-white flex flex-col items-center justify-center">
+        <div className="text-white text-center">
           <p className="text-2xl font-bold mb-2">{translate('brightness_gradient_test_title')}</p>
           <p className="text-lg">{translate('brightness_gradient_test_subtitle')}</p>
           <p className="text-sm mt-4 opacity-80">{translate('brightness_gradient_test_hint')}</p>
@@ -198,7 +198,7 @@ export default function BrightnessTest({ strings }: BrightnessTestProps) {
             }`}
             style={{ backgroundColor: level.hex }}
           >
-            <div className={`${index < 5 ? 'text-white' : 'text-black'} drop-shadow-lg`}>
+            <div className={`${index < 5 ? 'text-white' : 'text-black'}`}>
               <p className="text-xl font-bold">{level.name}</p>
               <p className="text-sm opacity-80">{level.hex}</p>
             </div>
@@ -218,7 +218,7 @@ export default function BrightnessTest({ strings }: BrightnessTestProps) {
             className="flex-1 flex items-center justify-center"
             style={{ backgroundColor: level.hex }}
           >
-            <div className={`text-center drop-shadow-lg ${index < 5 ? 'text-white' : 'text-black'}`}>
+            <div className={`text-center ${index < 5 ? 'text-white' : 'text-black'}`}>
               <p className="font-bold">{level.percentage}%</p>
             </div>
           </div>
@@ -249,7 +249,7 @@ export default function BrightnessTest({ strings }: BrightnessTestProps) {
         className="w-full h-full flex flex-col items-center justify-center transition-colors duration-75"
         style={{ backgroundColor: showBlack ? '#000000' : '#FFFFFF' }}
       >
-        <div className={`text-center drop-shadow-lg ${showBlack ? 'text-white' : 'text-black'}`}>
+        <div className={`text-center ${showBlack ? 'text-white' : 'text-black'}`}>
           <p className="text-2xl font-bold mb-2">{translate('brightness_flicker_test_title')}</p>
           <p className="text-lg mb-4">{flickerSpeed} Hz</p>
           <p className="text-sm opacity-80">
@@ -291,7 +291,7 @@ export default function BrightnessTest({ strings }: BrightnessTestProps) {
       </div>
 
       {/* Control Panel */}
-      <div className="bg-white border-t border-slate-200 p-6 space-y-6">
+      <div className="bg-white border-t border-slate-200 p-6 stack-y-6">
         {/* Mode Selection */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <button
@@ -338,7 +338,7 @@ export default function BrightnessTest({ strings }: BrightnessTestProps) {
 
         {/* Gray Level Navigation (for ladder mode) */}
         {displayMode === 'ladder' && (
-          <div className="space-y-3">
+          <div className="stack-y-3">
             <div className="flex justify-between items-center">
               <label className="font-semibold text-slate-700">{translate('brightness_gray_navigation_label')}</label>
               <span className="text-sm text-slate-600">
@@ -367,7 +367,7 @@ export default function BrightnessTest({ strings }: BrightnessTestProps) {
         )}
 
         {/* Brightness Control */}
-        <div className="space-y-3">
+        <div className="stack-y-3">
           <div className="flex justify-between items-center">
             <label htmlFor="brightness" className="font-semibold text-slate-700">
               {translate('brightness_display_opacity_label')}
@@ -388,7 +388,7 @@ export default function BrightnessTest({ strings }: BrightnessTestProps) {
 
         {/* Flicker Speed Control (for flicker mode) */}
         {displayMode === 'flicker' && (
-          <div className="space-y-3">
+          <div className="stack-y-3">
             <div className="flex justify-between items-center">
               <label htmlFor="flicker" className="font-semibold text-slate-700">
                 {translate('brightness_flicker_frequency_label')}

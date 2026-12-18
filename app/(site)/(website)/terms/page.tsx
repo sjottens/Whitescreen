@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function TermsPage() {
   return (
     <>
-      <section className="py-12 md:py-20 bg-gradient-to-br from-slate-50 to-cyan-50">
+      <section className="py-12 md:py-20 bg-linear-to-br from-slate-50 to-cyan-50">
         <div className="container max-w-4xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-slate-900">{translate('terms_title')}</h1>
         </div>
@@ -65,7 +65,7 @@ export default async function TermsPage() {
             <strong>{translate('terms_email_label' as any)}</strong> <a href={'/contact'} className="text-cyan-700 underline">{translate('terms_email_value' as any)}</a>
           </p>
 
-          <hr className="my-12" />
+          <hr className="my-12!" />
 
           <h2 className="text-sm text-slate-600 font-semibold uppercase">{translate('terms_compliance')}</h2>
           <p className="text-sm text-slate-600">

@@ -117,7 +117,7 @@ export default function BacklightBleedDisplay({ strings }: BacklightBleedDisplay
                 black screen can't tell you on its own. */}
             {!hintDismissed && (
               <div
-                className="absolute top-6 left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur px-4 py-2 rounded-full flex items-center gap-3 text-xs text-white/70"
+                className="absolute top-6 left-1/2 -translate-x-1/2 bg-black/70 px-4 py-2 rounded-full flex items-center gap-3 text-xs text-white/70"
                 onClick={(e) => e.stopPropagation()}
               >
                 <span>Move your head side to side - light that shifts is glow, light that stays put is bleed</span>
@@ -135,7 +135,7 @@ export default function BacklightBleedDisplay({ strings }: BacklightBleedDisplay
       </div>
 
       {/* Controls */}
-      <div className="space-y-4">
+      <div className="stack-y-4">
         <div className="flex flex-wrap gap-3">
           <Button onClick={handleFullscreen} variant="primary" size="lg">
             <Maximize2 className="w-5 h-5 mr-2" />

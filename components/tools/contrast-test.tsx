@@ -292,7 +292,7 @@ export default function ContrastTest({ strings }: ContrastTestProps) {
           backgroundColor: transformedBG,
         }}
       >
-        <div className="max-w-4xl space-y-8">
+        <div className="max-w-4xl stack-y-8">
           <div>
             {/* Sample text, not a page heading - the page already has its H1. */}
             <p
@@ -411,7 +411,7 @@ export default function ContrastTest({ strings }: ContrastTestProps) {
         </div>
 
         {/* Controls */}
-        <div className="flex-1 bg-slate-100 p-8 flex flex-col justify-center space-y-6 overflow-auto max-h-screen">
+        <div className="flex-1 bg-slate-100 p-8 flex flex-col justify-center stack-y-6 overflow-auto max-h-screen">
           <div>
             <label className="block font-bold mb-2">{translate('contrast_foreground_label')}</label>
             <div className="flex gap-3 items-center">
@@ -454,9 +454,9 @@ export default function ContrastTest({ strings }: ContrastTestProps) {
             </div>
           </div>
 
-          <div className="bg-white p-4 rounded-lg space-y-2">
+          <div className="bg-white p-4 rounded-lg stack-y-2">
             <p className="font-bold">{translate('contrast_ratio_label')}: {customRatio.toFixed(2)}:1</p>
-            <div className="space-y-2 text-sm">
+            <div className="stack-y-2 text-sm">
               <p className={customWCAGAA ? 'text-green-700' : 'text-red-700'}>
                 {customWCAGAA ? '✓' : '✗'} WCAG AA (4.5:1)
               </p>
@@ -494,7 +494,7 @@ export default function ContrastTest({ strings }: ContrastTestProps) {
       </div>
 
       {/* Control Panel */}
-      <div className="bg-white border-t border-slate-200 p-6 space-y-6">
+      <div className="bg-white border-t border-slate-200 p-6 stack-y-6">
         {/* Test Mode Selection */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <button
@@ -535,7 +535,7 @@ export default function ContrastTest({ strings }: ContrastTestProps) {
         </div>
 
         {/* Vision Mode Selection */}
-        <div className="space-y-2">
+        <div className="stack-y-2">
           <label className="font-semibold text-slate-700 text-sm">{translate('contrast_vision_simulation_label')}</label>
           <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
             {Object.entries(VISION_FILTERS).map(([key, filter]) => (
@@ -556,9 +556,9 @@ export default function ContrastTest({ strings }: ContrastTestProps) {
         </div>
 
         {/* Debug: Show color transformation */}
-        <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2">
+        <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 stack-y-2">
           <p className="font-semibold text-slate-700 text-xs">{translate('contrast_color_transformation_label')}</p>
-          <div className="space-y-2">
+          <div className="stack-y-2">
             {testMode === 'custom-pair' ? (
               <>
                 <div className="flex gap-2 items-center text-xs">
@@ -627,7 +627,7 @@ export default function ContrastTest({ strings }: ContrastTestProps) {
 
         {/* Navigation for WCAG ladder */}
         {(testMode === 'wcag-ladder' || testMode === 'text-readability' || testMode === 'pattern') && (
-          <div className="space-y-2">
+          <div className="stack-y-2">
             <div className="flex justify-between items-center">
               <label className="font-semibold text-slate-700 text-sm">{translate('contrast_pair_label')}</label>
               <span className="text-xs text-slate-600">

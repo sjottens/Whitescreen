@@ -110,7 +110,7 @@ export default function EmailResultsForm({ results, system }: EmailResultsFormPr
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
-          className="min-w-0 flex-1 rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#00DC82]"
+          className="min-w-0 flex-1 rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-slate-100 placeholder:text-slate-500 focus:outline-hidden focus:ring-2 focus:ring-[#00DC82]"
         />
         <button type="submit" disabled={state === 'sending'} className="btn btn-primary focus-ring disabled:opacity-60">
           {state === 'sending' ? 'Sending...' : 'Send my results'}
@@ -118,7 +118,7 @@ export default function EmailResultsForm({ results, system }: EmailResultsFormPr
       </div>
 
       {/* Honeypot: hidden from people, bots fill it in. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+      <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
         <label>
           Website
           <input type="text" name="website" tabIndex={-1} autoComplete="off" />
