@@ -17,6 +17,7 @@ export const TOOL_GROUPS: Array<{ id: string; title: string; entries: DirectoryE
     id: 'screen-tests',
     title: 'Screen tests',
     entries: [
+      entry('/screen-test-report', 'Run 11 checks, tap the faults and download a report for your return.'),
       entry('/dead-pixel-test', 'Cycle full-screen colors to find dead, stuck and hot pixels.'),
       entry('/dead-pixel-fixer', 'Flash rapidly changing colors over a stuck pixel to try to free it.'),
       entry('/white-screen', 'Pure white full screen for dead pixels, dust and brightness evenness.'),
@@ -56,12 +57,13 @@ const BY_PATH = new Map(TOOL_GROUPS.flatMap((group) => group.entries).map((e) =>
 
 // Chosen by hand: the next thing someone on this page is likely to need.
 const RELATED: Record<string, string[]> = {
-  '/dead-pixel-test': ['/dead-pixel-fixer', '/color-screen', '/backlight-bleed-test'],
+  '/screen-test-report': ['/dead-pixel-fixer', '/how-to-test-a-monitor-before-returning', '/monitor-buying-guide', '/used-laptop-check'],
+  '/dead-pixel-test': ['/screen-test-report', '/dead-pixel-fixer', '/color-screen', '/backlight-bleed-test'],
   '/dead-pixel-fixer': ['/dead-pixel-test', '/black-screen', '/color-screen'],
   '/white-screen': ['/black-screen', '/color-screen', '/dead-pixel-test'],
   '/black-screen': ['/backlight-bleed-test', '/white-screen', '/dead-pixel-fixer'],
   '/color-screen': ['/dead-pixel-test', '/white-screen', '/dead-pixel-fixer'],
-  '/backlight-bleed-test': ['/black-screen', '/brightness-test', '/how-to-test-a-monitor-before-returning'],
+  '/backlight-bleed-test': ['/screen-test-report', '/black-screen', '/brightness-test', '/how-to-test-a-monitor-before-returning'],
   '/monitor-response-time-test': ['/brightness-test', '/monitor-test', '/monitor-buying-guide'],
   '/brightness-test': ['/contrast-test', '/backlight-bleed-test', '/white-screen'],
   '/contrast-test': ['/brightness-test', '/color-screen', '/tools/pixel-density-calculator'],
@@ -70,7 +72,7 @@ const RELATED: Record<string, string[]> = {
   '/keyboard-test': ['/click-speed-test', '/used-laptop-check', '/mic-test'],
   '/webcam-test': ['/mic-test', '/zoom-lighting', '/used-laptop-check'],
   '/click-speed-test': ['/keyboard-test', '/used-laptop-check', '/monitor-response-time-test'],
-  '/used-laptop-check': ['/dead-pixel-test', '/keyboard-test', '/webcam-test', '/mic-test'],
+  '/used-laptop-check': ['/screen-test-report', '/keyboard-test', '/webcam-test', '/mic-test'],
 };
 
 export function relatedTo(path: string): DirectoryEntry[] {

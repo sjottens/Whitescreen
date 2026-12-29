@@ -24,8 +24,9 @@ export default function DeadPixelTestPage() {
         intro={
           <p>
             Cycle through full-screen colors to find dead, stuck and hot pixels on any monitor, laptop, TV or
-            phone. Clean the screen, click Start and look at each color for a few seconds. Checking a whole monitor?
-            The <Link href="/monitor-test">complete monitor test</Link> takes you through every check in order.
+            phone. Clean the screen, click Start and look at each color for a few seconds. Need proof for
+            a return? The <Link href="/screen-test-report">screen test with report</Link> lets you mark each fault and
+            download the result. The <Link href="/monitor-test">complete monitor test</Link> explains every check.
           </p>
         }
       >
