@@ -2,6 +2,7 @@
 
 import { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/constants';
+import { PAGE_UPDATED } from '@/lib/page-dates';
 
 type Frequency = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
 
@@ -39,10 +40,11 @@ const CALCULATORS = ['/tools/pixel-density-calculator'];
 const HARDWARE_TESTS = ['/mic-test', '/keyboard-test', '/webcam-test', '/click-speed-test', '/used-laptop-check'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // No lastModified: stamping every page with the build date tells Google
-  // nothing and gets ignored.
+  // The hand-kept date of the last real content change, the same one the page
+  // shows. Never the build date: Google ignores lastmod once it proves unreliable.
   const entry = (path: string, changeFrequency: Frequency, priority: number) => ({
     url: `${SITE_URL}${path}`,
+    lastModified: PAGE_UPDATED[path],
     changeFrequency,
     priority,
   });
