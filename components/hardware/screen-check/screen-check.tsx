@@ -53,6 +53,8 @@ export default function ScreenCheck() {
   // position be given in pixels.
   const fullSize = useRef<Size | null>(null);
   const [exact, setExact] = useState(false);
+  // Without full screen (iPhone) the test area has other proportions than the screen.
+  const [aspect, setAspect] = useState(16 / 9);
   // One step opened from the report goes straight back to it.
   const single = useRef(false);
 
@@ -74,6 +76,8 @@ export default function ScreenCheck() {
   };
 
   const measure = () => {
+    const stage = stageRef.current;
+    if (stage?.clientHeight) setAspect(stage.clientWidth / stage.clientHeight);
     if (document.fullscreenElement) fullSize.current = toPixels(window.innerWidth, window.innerHeight);
   };
 
@@ -107,10 +111,14 @@ export default function ScreenCheck() {
       if (!document.fullscreenElement) finish();
     };
     document.addEventListener('fullscreenchange', onChange);
+    // The html element scrolls on this site, so locking only the body isn't enough.
+    const root = document.documentElement;
+    root.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
     stageRef.current?.focus();
     return () => {
       document.removeEventListener('fullscreenchange', onChange);
+      root.style.overflow = '';
       document.body.style.overflow = '';
     };
   }, [phase, finish]);
@@ -155,7 +163,7 @@ export default function ScreenCheck() {
 
       {phase === 'report' && info && (
         <div ref={reportRef} tabIndex={-1} className="scroll-mt-24 focus:outline-hidden">
-          <Report result={{ marks, statuses, info, exact }} onRecheck={(i) => open(i, true)} onRestart={restart} />
+          <Report result={{ marks, statuses, info, aspect, exact }} onRecheck={(i) => open(i, true)} onRestart={restart} />
         </div>
       )}
 

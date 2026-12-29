@@ -44,7 +44,7 @@ export default function Report({ result, onRecheck, onRestart }: ReportProps) {
   const [serial, setSerial] = useState('');
   const [message, setMessage] = useState('');
   const { info } = result;
-  const spots = groupSpots(result.marks, info.width / info.height);
+  const spots = groupSpots(result.marks, result.aspect);
   const verdict = getVerdict(result, spots);
   const details = { model: model.trim(), serial: serial.trim() };
   const hasStuck = spots.some((s) => s.label.startsWith('Stuck'));
@@ -87,7 +87,7 @@ export default function Report({ result, onRecheck, onRestart }: ReportProps) {
             role="img"
             aria-label={`Map of your screen with ${spots.length} marked ${spots.length === 1 ? 'spot' : 'spots'}`}
             className="relative mx-auto max-h-96 max-w-full rounded-md border-4 border-slate-600 bg-slate-950"
-            style={{ aspectRatio: `${info.width} / ${info.height}` }}
+            style={{ aspectRatio: result.aspect }}
           >
             {spots.map((spot) => (
               <span

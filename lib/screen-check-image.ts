@@ -39,8 +39,8 @@ export function drawReport(
   const { info } = result;
   const inner = WIDTH - PAD * 2;
   // Tall phone screens get a narrower map so the image stays a sensible length.
-  const mapHeight = Math.min(620, (inner * info.height) / info.width);
-  const mapWidth = (mapHeight * info.width) / info.height;
+  const mapHeight = Math.min(620, inner / result.aspect);
+  const mapWidth = mapHeight * result.aspect;
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return Promise.resolve(null);

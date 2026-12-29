@@ -66,6 +66,8 @@ export interface CheckResult {
   marks: Mark[];
   statuses: Partial<Record<PatternId, StepStatus>>;
   info: ScreenInfo;
+  /** Width / height of the test area the marks were placed in. */
+  aspect: number;
   /** The test area covered the whole screen, so positions can be given in pixels. */
   exact: boolean;
 }
