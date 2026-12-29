@@ -25,6 +25,12 @@ export const HARDWARE_TOOLS: HardwareTool[] = [
     blurb: 'Find dead pixels, stuck pixels and backlight bleed on any screen.',
   },
   {
+    id: 'screen-test-report',
+    name: 'Screen Report',
+    path: '/screen-test-report',
+    blurb: 'Run 11 checks, tap the faults and download a report for your return.',
+  },
+  {
     id: 'mic-test',
     name: 'Mic Test',
     path: '/mic-test',
