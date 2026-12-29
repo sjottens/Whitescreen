@@ -144,7 +144,10 @@ export default async function TestBeforeReturningPage() {
               stuck filing a manufacturer warranty claim (if you even can), which is slower and often requires you
               to ship the monitor back at your own initial expense.
             </p>
-            <p>Set aside 15-20 minutes. Run every step below in order. Document anything that looks wrong.</p>
+            <p>Set aside 15-20 minutes. Run every step below in order. Document anything that looks wrong. The{' '}
+              <Link href="/screen-test-report">screen test with report</Link> covers the screen checks in one go and
+              gives you a file to send to the seller.
+            </p>
           </div>
 
           {/* The checklist */}

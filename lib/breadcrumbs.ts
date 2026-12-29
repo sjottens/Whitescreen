@@ -13,6 +13,7 @@ const TOOLS = '/tools';
 
 export const CRUMBS: Record<string, Crumb> = {
   '/tools': { label: 'All Tools' },
+  '/screen-test-report': { label: 'Screen Test Report', parent: TOOLS },
   '/dead-pixel-test': { label: 'Dead Pixel Test', parent: TOOLS },
   '/dead-pixel-fixer': { label: 'Dead Pixel Fixer', parent: TOOLS },
   '/white-screen': { label: 'White Screen', parent: TOOLS },

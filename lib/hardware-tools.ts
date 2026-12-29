@@ -7,7 +7,8 @@ export type HardwareToolId =
   | 'keyboard-test'
   | 'webcam-test'
   | 'click-speed-test'
-  | 'used-laptop-check';
+  | 'used-laptop-check'
+  | 'screen-test-report';
 
 export interface HardwareTool {
   id: HardwareToolId;
@@ -65,6 +66,7 @@ export const AD_SLOTS: Record<Exclude<HardwareToolId, 'screen-test'>, { top: str
   'webcam-test': { top: '', bottom: '' },
   'click-speed-test': { top: '', bottom: '' },
   'used-laptop-check': { top: '', bottom: '' },
+  'screen-test-report': { top: '', bottom: '' },
 };
 
 export const ADSENSE_CLIENT = 'ca-pub-5016673566357322';

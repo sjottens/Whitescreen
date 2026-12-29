@@ -21,6 +21,7 @@ const PAGES: Array<[path: string, changeFrequency: Frequency, priority: number]>
 
 // Colour screens and screen tests
 const SCREEN_TOOLS = [
+  '/screen-test-report',
   '/white-screen',
   '/black-screen',
   '/color-screen',

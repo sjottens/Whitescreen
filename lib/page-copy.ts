@@ -111,6 +111,11 @@ export const PAGE_COPY = {
     description:
       'How TestaScreen handles your data: which cookies we use, why the mic, webcam and keyboard tests never leave your device, and your privacy rights.',
   },
+  '/screen-test-report': {
+    title: 'Screen Test With Report – Dead Pixels, Bleed & Motion',
+    description:
+      'Go through 11 full-screen checks, tap the faults you see and download a report with a map of every dead pixel. Handy for returns. Free, no sign-up.',
+  },
   '/terms': {
     title: 'Terms of Use',
     description:

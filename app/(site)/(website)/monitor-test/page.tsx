@@ -194,6 +194,13 @@ export default async function MonitorTestPage() {
           <p className="text-xl text-slate-700 leading-relaxed">
             {translate('monitor_test_hub_intro' as any)}
           </p>
+          <p className="mt-6 text-lg text-slate-700">
+            Want the result on paper? The{' '}
+            <Link href="/screen-test-report" className="font-semibold text-blue-700 underline">
+              screen test with report
+            </Link>{' '}
+            runs the main checks in one go and gives you a map of the faults to download.
+          </p>
         </div>
       </section>
 

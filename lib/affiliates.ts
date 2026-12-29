@@ -41,6 +41,7 @@ export const AFFILIATES: Record<ToolWithAffiliates, AffiliateProduct[]> = {
     { name: '', description: '', url: '', enabled: false },
     { name: '', description: '', url: '', enabled: false },
   ],
+  'screen-test-report': [],
 };
 
 export function getAffiliates(tool: ToolWithAffiliates): AffiliateProduct[] {
