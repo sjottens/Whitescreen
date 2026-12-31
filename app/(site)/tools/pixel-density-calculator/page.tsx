@@ -128,7 +128,7 @@ export default async function PixelDensityCalculatorPage() {
             <p>
               Pixel density is one of several specs that decide how a monitor looks. The{' '}
               <Link href="/monitor-buying-guide">monitor buying guide</Link> covers panel types, refresh rate and HDR, and
-              once the new screen arrives, the <Link href="/dead-pixel-test">dead pixel test</Link> is the first thing to run.
+              the <Link href="/tools/monitor-comparison">monitor comparison</Link> puts two or three screens side by side. Once the new screen arrives, the <Link href="/dead-pixel-test">dead pixel test</Link> is the first thing to run.
             </p>
           </div>
 

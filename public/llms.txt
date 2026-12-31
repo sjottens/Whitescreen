@@ -10,6 +10,8 @@ All tools run entirely in the browser (no install, no account). The site is in E
 - [Dead Pixel Fixer](https://testascreen.com/dead-pixel-fixer): Flash rapidly changing colors to try to unstick a stuck pixel (not guaranteed; dead pixels can't be fixed by software).
 - [Backlight Bleed Test](https://testascreen.com/backlight-bleed-test): Near-black screen to check for backlight bleed and IPS glow.
 - [Response Time & Ghosting Test](https://testascreen.com/monitor-response-time-test): Moving pattern to check ghosting, overshoot and overdrive settings.
+- [Refresh Rate Test](https://testascreen.com/refresh-rate-test): Measures how many Hz the browser reaches on this monitor, with fixes for a screen stuck at 60 Hz.
+- [iPhone Screen Test](https://testascreen.com/iphone-screen-test): Guided color and touch check for an iPhone display.
 - [Brightness Test](https://testascreen.com/brightness-test): Gray ladder and gradients for brightness and uniformity.
 - [Contrast Test](https://testascreen.com/contrast-test): Near-black and near-white detail checks.
 - [Color Screens](https://testascreen.com/tools): White, black, red, green, blue, pink, purple, orange and yellow full-screen panels.
@@ -31,6 +33,7 @@ All tools run entirely in the browser (no install, no account). The site is in E
 
 ## Calculators
 
+- [Monitor Comparison](https://testascreen.com/tools/monitor-comparison): Compare two or three monitors by the specs you enter, drawn to scale.
 - [Pixel Density Calculator](https://testascreen.com/tools/pixel-density-calculator)
 
 ## More

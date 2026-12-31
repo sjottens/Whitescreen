@@ -7,9 +7,9 @@
 
 export const PAGE_UPDATED: Record<string, string> = {
   '/': '2026-10-08',
-  '/tools': '2026-12-29',
+  '/tools': '2026-12-31',
   '/monitor-test': '2026-12-29',
-  '/monitor-buying-guide': '2026-10-08',
+  '/monitor-buying-guide': '2026-12-31',
   '/how-to-test-a-monitor-before-returning': '2026-12-29',
   '/faq': '2026-10-08',
   '/about': '2026-10-08',
@@ -27,13 +27,16 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/brightness-test': '2026-10-08',
   '/contrast-test': '2026-10-08',
   '/zoom-lighting': '2026-10-08',
-  '/tools/pixel-density-calculator': '2026-10-08',
+  '/tools/pixel-density-calculator': '2026-12-31',
   '/mic-test': '2026-10-08',
   '/keyboard-test': '2026-10-08',
   '/webcam-test': '2026-10-08',
   '/click-speed-test': '2026-10-08',
   '/used-laptop-check': '2026-11-20',
   '/screen-test-report': '2026-12-29',
+  '/iphone-screen-test': '2026-12-31',
+  '/refresh-rate-test': '2026-12-31',
+  '/tools/monitor-comparison': '2026-12-31',
 };
 
 const MONTHS = [

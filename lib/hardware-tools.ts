@@ -8,7 +8,11 @@ export type HardwareToolId =
   | 'webcam-test'
   | 'click-speed-test'
   | 'used-laptop-check'
-  | 'screen-test-report';
+  | 'screen-test-report'
+  // On /tools and in the footer (lib/tool-directory.ts), not in the main menu.
+  | 'iphone-screen-test'
+  | 'refresh-rate-test'
+  | 'monitor-comparison';
 
 export interface HardwareTool {
   id: HardwareToolId;
@@ -73,6 +77,9 @@ export const AD_SLOTS: Record<Exclude<HardwareToolId, 'screen-test'>, { top: str
   'click-speed-test': { top: '', bottom: '' },
   'used-laptop-check': { top: '', bottom: '' },
   'screen-test-report': { top: '', bottom: '' },
+  'iphone-screen-test': { top: '', bottom: '' },
+  'refresh-rate-test': { top: '', bottom: '' },
+  'monitor-comparison': { top: '', bottom: '' },
 };
 
 export const ADSENSE_CLIENT = 'ca-pub-5016673566357322';

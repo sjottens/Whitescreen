@@ -38,11 +38,11 @@ const nextConfig = {
         const rules = [
             // Thin per-device pages (~200 words each, just linking to the
             // colour screens) - doorways onto the same tests. The full tests
-            // work on any device.
+            // work on any device. /iphone-screen-test is not in this list: since
+            // Dec 2026 it is a real tool again, with its own touch test.
             ['/device-tests/gaming-monitor', '/monitor-response-time-test'],
             ['/device-tests', '/tools'],
             ['/device-tests/:path+', '/dead-pixel-test'],
-            ['/iphone-screen-test', '/dead-pixel-test'],
             ['/macbook-screen-test', '/dead-pixel-test'],
             ['/oled-tv-test', '/dead-pixel-test'],
             ['/gaming-monitor-test', '/monitor-response-time-test'],
@@ -57,11 +57,11 @@ const nextConfig = {
             // 41 per-brand/per-variant landing pages (lg_4k, gaming_240hz...)
             // that all funnelled into the same tests - flagged by Google as
             // doorway pages. The /monitor-test pillar covers them all.
+            // The three about a refresh rate go to the test that measures it.
+            ['/monitor-test/:hz(gaming_144hz|gaming_240hz|gaming_360hz)', '/refresh-rate-test'],
             ['/monitor-test/:brand+', '/monitor-test'],
-            // Calculators with made-up precision (refresh rate from GPU/CPU
-            // alone) or wrong specs (a 5-monitor comparison table).
+            // Calculator with made-up precision (refresh rate from GPU/CPU alone).
             ['/tools/refresh-rate-calculator', '/monitor-buying-guide'],
-            ['/tools/monitor-comparison', '/monitor-buying-guide'],
             // The blog was removed: general articles without first-hand
             // testing added little next to the tool pages. Each post goes to
             // the page that now covers its subject.

@@ -36,7 +36,8 @@ en een e-maillijst opbouwen via de tweedehands-check.
 3. **Kleine stappen.** Eén taak per keer, geen ongevraagde refactors van andere onderdelen.
 4. **Geen nieuwe dependencies** zonder het eerst te vragen.
 5. **Controleer je werk.** Draai na elke wijziging `npm run build` en `npm run lint` en los fouten zelf op.
-6. **Samenvatting.** Sluit af met een korte lijst van gewijzigde bestanden en wat er veranderd is.
+6. **Naar productie.** Altijd eerst naar `main` mergen en dan pushen. Alleen `main` gaat bij Vercel naar productie. Push alleen als build en lint slagen.
+7. **Samenvatting.** Sluit af met een korte lijst van gewijzigde bestanden en wat er veranderd is.
 
 ## Frontend-richtlijnen
 - **Mobile-first:** ontwerp eerst voor kleine schermen, schaal op met Tailwind-breakpoints (sm, md, lg).
@@ -66,5 +67,4 @@ en een e-maillijst opbouwen via de tweedehands-check.
 
 ## Niet doen
 - Geen API-keys of geheimen in de code; gebruik environment variables.
-- Niet zelf deployen of naar main pushen; eerst vragen aan de eigenaar.
 - Geen bestaande URL's wijzigen zonder 301-redirect.

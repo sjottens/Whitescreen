@@ -144,6 +144,7 @@ export default async function MonitorBuyingGuidePage() {
               <li><Link href={'/brightness-test'} className="text-blue-600 hover:underline">Brightness test</Link> - Verify brightness levels and gamma</li>
               <li><Link href={'/contrast-test'} className="text-blue-600 hover:underline">Contrast test</Link> - Verify contrast ratio and WCAG compliance</li>
               <li><Link href={'/monitor-response-time-test'} className="text-blue-600 hover:underline">Response time & ghosting test</Link> - Check motion clarity, especially for gaming monitors</li>
+              <li><Link href={'/refresh-rate-test'} className="text-blue-600 hover:underline">Refresh rate test</Link> - See if the monitor really runs at the speed you paid for</li>
             </ul>
 
             <h2>Monitor Brands and Quality Tiers</h2>

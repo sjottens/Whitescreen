@@ -30,12 +30,14 @@ const SCREEN_TOOLS = [
   '/dead-pixel-fixer',
   '/backlight-bleed-test',
   '/monitor-response-time-test',
+  '/refresh-rate-test',
+  '/iphone-screen-test',
   '/brightness-test',
   '/contrast-test',
   '/zoom-lighting',
 ];
 
-const CALCULATORS = ['/tools/pixel-density-calculator'];
+const CALCULATORS = ['/tools/monitor-comparison', '/tools/pixel-density-calculator'];
 
 const HARDWARE_TESTS = ['/mic-test', '/keyboard-test', '/webcam-test', '/click-speed-test', '/used-laptop-check'];
 

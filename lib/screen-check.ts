@@ -160,7 +160,7 @@ export function getVerdict(result: CheckResult, spots: Spot[]): Verdict {
   };
 }
 
-const COMMON_HZ = [30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 170, 175, 180, 200, 240, 280, 300, 360, 480, 500, 540];
+export const COMMON_HZ = [30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 170, 175, 180, 200, 240, 280, 300, 360, 480, 500, 540];
 
 /** Refresh rate from requestAnimationFrame timestamps, or null when there's too little to go on. */
 export function refreshRate(timestamps: number[]): number | null {

@@ -81,6 +81,11 @@ export const PAGE_COPY = {
     description:
       'Most monitor defects only show up if you know where to look. Run this checklist before your return window closes: dead pixels, bleed, uniformity, ghosting.',
   },
+  '/iphone-screen-test': {
+    title: 'iPhone Screen Test – Check Display, Pixels and Touch',
+    description:
+      'Test your iPhone display in 2 minutes: dead pixels, burn-in, color tint and spots that ignore your finger. Handy after a repair or before buying used.',
+  },
   '/keyboard-test': {
     title: 'Keyboard Test – Check Every Key Online',
     description:
@@ -111,6 +116,11 @@ export const PAGE_COPY = {
     description:
       'How TestaScreen handles your data: which cookies we use, why the mic, webcam and keyboard tests never leave your device, and your privacy rights.',
   },
+  '/refresh-rate-test': {
+    title: 'Refresh Rate Test – Is Your Monitor at 144 or 240 Hz?',
+    description:
+      'Measure the real refresh rate of your monitor in seconds. Works for 60, 144, 240 and 360 Hz, with steps to fix a screen that is stuck at 60 Hz.',
+  },
   '/screen-test-report': {
     title: 'Screen Test With Report – Dead Pixels, Bleed & Motion',
     description:
@@ -125,6 +135,11 @@ export const PAGE_COPY = {
     title: 'All Free Screen and Hardware Tests',
     description:
       'Every free test on TestaScreen in one place: dead pixel and color screens, backlight bleed, response time, mic, keyboard, webcam and click speed tests.',
+  },
+  '/tools/monitor-comparison': {
+    title: 'Monitor Comparison – Size, PPI and Specs Side by Side',
+    description:
+      'Compare two or three monitors on real size, sharpness, workspace and refresh rate. Enter the specs, see them drawn to scale and share the link.',
   },
   '/tools/pixel-density-calculator': {
     title: 'Pixel Density Calculator – PPI for Any Monitor Size',
